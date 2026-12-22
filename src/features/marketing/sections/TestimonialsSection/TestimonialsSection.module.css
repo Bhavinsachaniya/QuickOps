@@ -4,7 +4,7 @@
 .quoteArea{overflow:auto}
 @media(min-width:1024px){.grid{height:450px}.choices{grid-template-rows:repeat(3,minmax(0,1fr))}.quoteArea{height:100%;min-height:0}}
 @media(max-width:1023px){.quoteArea{height:380px;min-height:380px}}
-@media(max-width:767px){.quoteArea{height:380px;min-height:380px;padding:32px 24px}}
+@media(max-width:767px){.grid{margin-inline:-20px}.quoteArea{height:380px;min-height:380px;padding:32px 24px}}
 .quoteInner{display:flex;flex-direction:column;align-items:center;width:100%;max-width:590px;animation:testimonial-enter 320ms ease-out}
 @keyframes testimonial-enter{from{opacity:.45;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.quoteInner{animation:none}}

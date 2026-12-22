@@ -157,14 +157,25 @@
   .footer {
     background: #fff;
   }
+
+  .container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .footerCta {
+    margin-inline: -20px;
+    padding-inline: 20px;
+  }
+
+  .footerInfo,
+  .footerColumns,
+  .legal {
+    padding-inline: 0;
+  }
 }
 
 @media (max-width: 600px) {
-  .footerCta {
-    margin-inline: -32px;
-    padding-inline: 32px;
-  }
-
   .footerInfo {
     grid-template-columns: 1fr;
   }

@@ -3,6 +3,7 @@
 @media(max-width:1024px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.section{padding:64px 0 80px}.container{padding:0 20px}.header{margin-bottom:44px}.header h2{font-size:32px;line-height:40px;letter-spacing:-1.1px}.header p{font-size:16px;line-height:25px;margin-top:16px}.grid{grid-template-columns:1fr}.card{min-height:0}.content{min-height:0;padding:20px}.content h3{font-size:20px;line-height:28px;letter-spacing:-.3px}.visual{height:220px;padding:16px 20px}.art{transform:scale(.92);transform-origin:center}.card:hover .art{transform:scale(.92)}}
 .section{padding:0}.section .container{padding-top:96px;padding-bottom:96px}
 .grid{margin-inline:-32px}
+@media(max-width:767px){.grid{margin-inline:-20px}}
 @media(max-width:640px){.section .container{padding-top:64px;padding-bottom:80px}}
 .miniFooter{flex-wrap:wrap}
 .smallCta{width:90px;height:22px;line-height:22px}

@@ -48,5 +48,10 @@
   .site {
     --page-width: calc(100% - 48px);
   }
+
+  .site main > section:nth-of-type(n + 3) > div:first-child {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
 }
 

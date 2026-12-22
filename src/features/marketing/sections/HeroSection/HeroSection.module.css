@@ -64,10 +64,13 @@
   flex: none;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 767px) {
   .container {
     padding: 64px 20px;
   }
+}
+
+@media (max-width: 600px) {
 
   .eyebrow {
     font-size: 11px;
