@@ -41,7 +41,9 @@ export function TestimonialsSection() {
       const pause = () => window.clearInterval(timer);
       const sync = () => {
         pause();
-        if (!hovering && !focused) timer = window.setInterval(() => setActive((index) => (index + 1) % testimonials.length), 5000);
+        if (!hovering && !focused) {
+          timer = window.setInterval(() => setActive((index) => (index + 1) % testimonials.length), 5000);
+        }
       };
       $section.on("mouseenter.quickopsTestimonials", () => { hovering = true; sync(); });
       $section.on("mouseleave.quickopsTestimonials", () => { hovering = false; sync(); });
@@ -53,9 +55,12 @@ export function TestimonialsSection() {
       sync();
       unbind = () => { pause(); $section.off(".quickopsTestimonials"); };
     });
-    return () => { disposed = true; unbind(); };
+    return () => {
+      disposed = true;
+      unbind();
+    };
   }, []);
   const current = testimonials[active];
   const choices = (start: number, end: number) => <div className={styles.choices}>{testimonials.slice(start, end).map((item, offset) => <button type="button" key={item.name} aria-label={`View testimonial from ${item.name}`} aria-pressed={active === start + offset} onClick={() => setActive(start + offset)}><PartnerMark name={item.name} /></button>)}</div>;
-  return <section ref={sectionRef} id="testimonials" className={styles.section} aria-label="Client testimonials"><div className={styles.container}><div className={styles.grid}>{choices(0, 3)}<div className={styles.quoteArea} aria-live="polite"><div key={active} className={styles.quoteInner}><blockquote>“{current.quote}”</blockquote><div className={styles.author}>{active === 3 ? <span className={styles.portrait} role="img" aria-label="Kye Bedford portrait" /> : <span className={styles.initials} aria-hidden="true">{current.author.split(" ").map((part) => part[0]).join("")}</span>}<strong>{current.author}</strong><span>{current.role}</span></div></div></div>{choices(3, 6)}</div></div></section>;
+  return <section ref={sectionRef} id="testimonials" className={styles.section} aria-label="Client testimonials"><div className={styles.container}><div className={styles.grid}>{choices(0, 3)}<div className={styles.quoteArea} aria-live="polite"><div key={active} className={styles.quoteInner}><blockquote>“{current.quote}”</blockquote><div className={styles.author}><span className={styles.initials} aria-hidden="true">{current.author.split(" ").map((part) => part[0]).join("")}</span><strong>{current.author}</strong><span>{current.role}</span></div></div></div>{choices(3, 6)}</div></div></section>;
 }

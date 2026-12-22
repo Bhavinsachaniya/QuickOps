@@ -19,14 +19,15 @@
   letter-spacing: 0.08em;
   font-size: 14px;
   font-weight: 600;
-  padding: 25px 0;
-  margin: 0;
+  padding: 25px 32px;
+  margin: 0 -32px;
   border-bottom: 1px solid var(--border, #e5e5e5);
 }
 
 .logoGrid {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
+  margin-inline: -32px;
 }
 
 .logoGrid span {
@@ -60,6 +61,14 @@
   .logoGrid span:nth-child(3n) {
     border-right: 0;
   }
+
+  .logoGrid span:nth-last-child(-n + 6) {
+    border-bottom: 1px solid var(--border, #e5e5e5);
+  }
+
+  .logoGrid span:nth-last-child(-n + 3) {
+    border-bottom: 0;
+  }
 }
 
 @media (max-width: 600px) {
@@ -67,11 +76,13 @@
     font-size: 11px;
     line-height: 16px;
     padding: 18px 16px;
+    margin: 0 -32px;
   }
 
   .logoGrid span {
-    font-size: 14px;
+    font-size: 12px;
     height: 72px;
+    padding: 0 6px;
   }
 }
 
