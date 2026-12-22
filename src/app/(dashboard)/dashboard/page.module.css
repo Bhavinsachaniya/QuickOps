@@ -1,0 +1,82 @@
+.pageHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.pageHeading h1 {
+  margin: 16px 0 8px;
+}
+
+.pageHeading p {
+  font-size: 0.9rem;
+}
+
+.wave {
+  color: #e6a946;
+}
+
+.dateChip {
+  border: 1px solid var(--line, #e8edf4);
+  background: var(--color-white, #fff);
+  border-radius: 9px;
+  padding: 11px 15px;
+  color: #778295;
+  font-size: 14px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin: 36px 0 48px;
+}
+
+.statCard {
+  background: var(--color-white, #fff);
+  border: 1px solid var(--line, #e8edf4);
+  border-radius: 15px;
+  padding: 24px;
+  display: grid;
+  gap: 12px;
+  box-shadow: 0 8px 25px #30436908;
+}
+
+.statCard span {
+  font-size: 14px;
+  color: var(--muted, #788397);
+}
+
+.statCard strong {
+  font-size: 2rem;
+  letter-spacing: -0.05em;
+}
+
+.statCard small {
+  color: #9aa4b4;
+}
+
+@media (max-width: 680px) {
+  .dateChip {
+    display: none;
+  }
+
+  .stats {
+    gap: 9px;
+    margin: 26px 0 35px;
+  }
+
+  .statCard {
+    padding: 15px;
+  }
+
+  .statCard strong {
+    font-size: 1.5rem;
+  }
+
+  .statCard small {
+    display: none;
+  }
+}
+

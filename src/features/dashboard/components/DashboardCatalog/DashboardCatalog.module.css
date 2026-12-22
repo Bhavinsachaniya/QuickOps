@@ -1,0 +1,29 @@
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 21px;
+}
+
+.sectionHeader h2 {
+  margin-bottom: 7px;
+}
+
+.sectionHeader p {
+  font-size: 14px;
+}
+
+.resultsCount {
+  color: #9aa4b4;
+  font-size: 14px;
+  margin: 18px 0 0;
+}
+
+@media (max-width: 680px) {
+  .sectionHeader {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
+

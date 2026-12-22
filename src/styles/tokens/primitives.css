@@ -1,0 +1,65 @@
+:root {
+  /* Neutral palette */
+  --color-white: #ffffff;
+  --color-neutral-50: #f7f7f7;
+  --color-neutral-100: #f3f3f3;
+  --color-neutral-150: #ececec;
+  --color-neutral-200: #e5e5e5;
+  --color-neutral-250: #e2e2e2;
+  --color-neutral-300: #dedede;
+  --color-neutral-400: #d3d3d3;
+  --color-neutral-500: #777777;
+  --color-neutral-600: #666666;
+  --color-neutral-700: #555555;
+  --color-neutral-900: #212121;
+  --color-neutral-950: #141414;
+
+  /* Brand & accent palette */
+  --color-brand-primary: #0002d0;
+  --color-brand-deep: #02029a;
+  --color-brand-focus: #2455e6;
+  --color-brand-tint: #f4f4ff;
+  --color-brand-border: #d9dcff;
+
+  /* Dashboard & auth palette */
+  --color-slate-900: #202b3d;
+  --color-slate-500: #788397;
+  --color-slate-100: #e8edf4;
+  --color-slate-50: #f7f9fc;
+  --color-purple-600: #6955d9;
+  --color-purple-100: #f0edff;
+  --color-success-bg: #e8f8ee;
+  --color-success-fg: #268454;
+  --color-warning-bg: #fff1e7;
+  --color-warning-fg: #b66b32;
+
+  /* Typography */
+  --font-sans: Inter, Arial, Helvetica, sans-serif;
+  --font-display: Manrope, Inter, Arial, sans-serif;
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+
+  /* Radii */
+  --radius-none: 0px;
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 15px;
+  --radius-full: 999px;
+
+  /* Motion */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --duration-fast: 160ms;
+  --duration-base: 220ms;
+  --duration-slow: 340ms;
+}
+

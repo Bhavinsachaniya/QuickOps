@@ -1,0 +1,77 @@
+.trusted {
+  border-top: 1px solid var(--border, #e5e5e5);
+  border-bottom: 1px solid var(--border, #e5e5e5);
+}
+
+.container {
+  width: min(var(--page-width, 1280px), 100%);
+  margin: 0 auto;
+  border-left: 1px solid #ececec;
+  border-right: 1px solid #ececec;
+  padding-left: 32px;
+  padding-right: 32px;
+  background: #fff;
+}
+
+.trustedHeading {
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 25px 0;
+  margin: 0;
+  border-bottom: 1px solid var(--border, #e5e5e5);
+}
+
+.logoGrid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+}
+
+.logoGrid span {
+  height: 100px;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  font-weight: 600;
+  color: #6c6c6c;
+  border-right: 1px solid var(--border, #e5e5e5);
+  border-bottom: 1px solid var(--border, #e5e5e5);
+}
+
+.logoGrid span:nth-child(6n) {
+  border-right: 0;
+}
+
+.logoGrid span:nth-last-child(-n + 6) {
+  border-bottom: 0;
+}
+
+@media (max-width: 850px) {
+  .logoGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .logoGrid span:nth-child(6n) {
+    border-right: 1px solid var(--border, #e5e5e5);
+  }
+
+  .logoGrid span:nth-child(3n) {
+    border-right: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .trustedHeading {
+    font-size: 11px;
+    line-height: 16px;
+    padding: 18px 16px;
+  }
+
+  .logoGrid span {
+    font-size: 14px;
+    height: 72px;
+  }
+}
+

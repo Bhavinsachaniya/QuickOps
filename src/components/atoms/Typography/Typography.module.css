@@ -1,0 +1,23 @@
+.type {
+  margin: 0;
+}
+
+.muted {
+  color: var(--muted, #788397);
+}
+
+h1.type {
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  letter-spacing: -0.045em;
+  line-height: 1.2;
+}
+
+h2.type {
+  font-size: 1.45rem;
+  letter-spacing: -0.025em;
+}
+
+h3.type {
+  font-size: 1rem;
+}
+

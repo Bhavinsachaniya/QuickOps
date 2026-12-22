@@ -1,0 +1,16 @@
+.footer {
+  background: var(--color-white, #fff);
+  border-top: 1px solid var(--line, #e8edf4);
+  padding: 20px 34px;
+  display: flex;
+  justify-content: space-between;
+  color: #a0aabb;
+  font-size: 14px;
+}
+
+@media (max-width: 680px) {
+  .footer {
+    padding: 18px;
+  }
+}
+

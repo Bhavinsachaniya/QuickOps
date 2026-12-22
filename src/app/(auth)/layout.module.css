@@ -1,0 +1,79 @@
+.authShell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--color-white, #fff);
+}
+
+.authPanel {
+  padding: 35px clamp(24px, 5vw, 80px);
+  display: flex;
+  flex-direction: column;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.22rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.authCard {
+  width: min(420px, 100%);
+  margin: auto;
+}
+
+.authBottom {
+  text-align: center;
+  color: #a0aabb;
+  font-size: 14px;
+}
+
+.authAside {
+  background: linear-gradient(145deg, #4b3aae, #8b78e8);
+  color: var(--color-white, #fff);
+  display: flex;
+  align-items: center;
+  padding: clamp(45px, 8vw, 130px);
+}
+
+.authAside > div {
+  max-width: 500px;
+}
+
+.eyebrow {
+  font-size: 14px;
+  letter-spacing: 0.15em;
+  font-weight: 800;
+  color: #dcd6ff;
+}
+
+.authAside h2 {
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  letter-spacing: -0.06em;
+  line-height: 1.05;
+  margin: 22px 0;
+}
+
+.authAside p {
+  color: #e5dfff;
+  line-height: 1.7;
+  max-width: 370px;
+}
+
+@media (max-width: 680px) {
+  .authShell {
+    grid-template-columns: 1fr;
+  }
+
+  .authAside {
+    display: none;
+  }
+
+  .authPanel {
+    min-height: 100vh;
+  }
+}
+

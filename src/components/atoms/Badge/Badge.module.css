@@ -1,0 +1,24 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: var(--purple-light, #f0edff);
+  color: var(--purple, #6955d9);
+}
+
+.success {
+  background: var(--color-success-bg, #e8f8ee);
+  color: var(--color-success-fg, #268454);
+  letter-spacing: 0;
+}
+
+.warning {
+  background: var(--color-warning-bg, #fff1e7);
+  color: var(--color-warning-fg, #b66b32);
+  letter-spacing: 0;
+}
+

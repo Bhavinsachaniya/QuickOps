@@ -1,0 +1,15 @@
+.input {
+  width: 100%;
+  border: 1px solid var(--line, #e8edf4);
+  background: var(--color-white, #fff);
+  border-radius: 10px;
+  padding: 12px 14px;
+  outline: none;
+  color: var(--ink, #202b3d);
+}
+
+.input:focus {
+  border-color: var(--purple, #6955d9);
+  box-shadow: 0 0 0 3px #6955d925;
+}
+

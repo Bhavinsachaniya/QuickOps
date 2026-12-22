@@ -1,0 +1,27 @@
+:root {
+  --layout-max-width: 1280px;
+  --layout-gutter-mobile: 24px;
+  --page-width: var(--layout-max-width);
+
+  --color-surface-page: var(--color-white);
+  --color-surface-muted: var(--color-neutral-50);
+  --color-text-primary: var(--color-neutral-950);
+  --color-text-secondary: var(--color-neutral-700);
+  --color-text-muted: var(--color-neutral-600);
+  --color-border-subtle: var(--color-neutral-150);
+  --color-border-default: var(--color-neutral-200);
+  --color-border-strong: var(--color-neutral-300);
+
+  --color-action-primary: var(--color-brand-deep);
+  --color-action-accent: var(--color-brand-primary);
+  --color-focus-ring: var(--color-brand-focus);
+
+  /* Dashboard semantic aliases */
+  --ink: var(--color-slate-900);
+  --muted: var(--color-slate-500);
+  --line: var(--color-slate-100);
+  --bg: var(--color-slate-50);
+  --purple: var(--color-purple-600);
+  --purple-light: var(--color-purple-100);
+}
+

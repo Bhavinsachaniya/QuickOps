@@ -1,0 +1,133 @@
+.section {
+  background: #fff;
+}
+
+.container {
+  width: min(var(--page-width, 1280px), 100%);
+  margin: 0 auto;
+  border-left: 1px solid #ececec;
+  border-right: 1px solid #ececec;
+  padding: 90px 32px;
+  background: #fff;
+}
+
+.faq {
+  width: min(768px, 100%);
+  max-width: 768px;
+  margin-inline: auto;
+}
+
+.faq h2 {
+  max-width: none;
+  margin: 0 0 32px;
+  text-align: center;
+  font-size: 40px;
+  line-height: 48px;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+
+.faq details {
+  border-top: 0;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.faq details:first-of-type {
+  border-top: 1px solid #e5e5e5;
+}
+
+.faq details[open] {
+  padding-bottom: 0;
+}
+
+.faq summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  min-height: 64px;
+  padding: 19px 16px;
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+  list-style: none;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq details p {
+  width: calc(100% - 32px);
+  max-width: 736px;
+  margin: 0 auto;
+  padding: 0 0 24px;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 25px;
+  color: #555;
+}
+
+.faqIcon {
+  position: relative;
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+.faqIcon::before,
+.faqIcon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 2px;
+  background: #141414;
+  transform: translate(-50%, -50%);
+}
+
+.faqIcon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.faq details[open] .faqIcon::after {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+
+  .faq {
+    margin-inline: -12px;
+    width: calc(100% + 24px);
+    max-width: none;
+  }
+
+  .faq h2 {
+    font-size: 28px;
+    line-height: 36px;
+    margin-bottom: 24px;
+  }
+
+  .faq summary {
+    min-height: 56px;
+    padding: 16px 0;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .faq details p {
+    width: 100%;
+    padding: 0 0 20px;
+    font-size: 15px;
+    line-height: 23px;
+  }
+}
+

@@ -1,31 +1,28 @@
 # QuickOps
 
-Next.js App Router project organized by Atomic Design. The homepage converts the supplied QuickOps HTML reference into React components.
+QuickOps is a Next.js App Router application built with a hybrid Atomic Design and Feature-Based Architecture, centralized CSS design tokens, and co-located CSS Modules.
 
-## Run
+## Routes
+
+| Route group | URL | Purpose |
+|---|---|---|
+| `(marketing)` | `/` | Public marketing landing page |
+| `(auth)` | `/login` | Demo authentication page |
+| `(dashboard)` | `/dashboard` | Workspace overview and product catalog |
+
+## Development Commands
 
 ```bash
-npm install
-npm run dev
+npm run dev         # Start local development server
+npm run build       # Create production build
+npm run start       # Start production server
+npm run lint        # Run ESLint
+npm run typecheck   # Run TypeScript compiler check
 ```
 
-Open `http://localhost:3000`. The demo dashboard remains at `/dashboard` and its sign-in form at `/login`.
+## Documentation
 
-## Structure
-
-```text
-src/
-  app/                  Routes and global styles
-  components/
-    atoms/              Button, Input, Icon, Badge, Typography
-    molecules/          SearchBar, FormField, AvatarGroup
-    organisms/          Navigation, footer, sections, grids
-    templates/          Marketing, dashboard, authentication layouts
-    pages/              Screens with content and interactions
-  data/                 Demo product data
-public/projects/        Local project image assets
-```
-
-The homepage uses the primary and secondary XL button variants and has a 1120px page container with `#dedede` borders on both sides. All four project images are stored locally in `public/projects/`.
-
-# QuickOps
+- [Architecture Guide](docs/architecture.md)
+- [Design System](docs/design-system.md)
+- [Naming Conventions](docs/naming-conventions.md)
+- [Contributing Guide](docs/contributing.md)

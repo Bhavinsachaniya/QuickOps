@@ -1,0 +1,32 @@
+.searchBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: min(310px, 100%);
+  padding-left: 13px;
+  background: var(--color-white, #fff);
+  border: 1px solid var(--line, #e8edf4);
+  border-radius: 10px;
+  color: #9aa4b4;
+}
+
+.searchBar:focus-within {
+  border-color: var(--purple, #6955d9);
+}
+
+.inputOverride {
+  border: 0;
+  box-shadow: none;
+  padding-left: 0;
+}
+
+.inputOverride:focus {
+  box-shadow: none;
+}
+
+@media (max-width: 680px) {
+  .searchBar {
+    width: 100%;
+  }
+}
+
