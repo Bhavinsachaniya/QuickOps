@@ -98,6 +98,23 @@
   display: none;
 }
 
+@keyframes faqReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .faq details[open] p {
+    animation: faqReveal 180ms ease-out;
+  }
+}
+
 @media (max-width: 600px) {
   .container {
     padding-top: 64px;
