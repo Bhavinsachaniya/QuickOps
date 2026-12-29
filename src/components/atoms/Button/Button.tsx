@@ -107,6 +107,10 @@ function ButtonContent({ children }: { children: ReactNode }) {
   );
 }
 
+function isNativeAnchorHref(href: string) {
+  return /^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(href);
+}
+
 export function ButtonLink({
   href,
   children,
@@ -122,12 +126,19 @@ export function ButtonLink({
 }) {
   const resolvedSize = variant === "primary" ? "xl" : size;
   const ref = useButtonHover<HTMLAnchorElement>();
+  const classes = `${styles.button} ${styles[variant]} ${styles[resolvedSize]} ${className}`.trim();
+
+  if (isNativeAnchorHref(href)) {
+    return (
+      <a ref={ref} href={href} className={classes}>
+        <ButtonContent>{children}</ButtonContent>
+        <ButtonOutline />
+      </a>
+    );
+  }
+
   return (
-    <Link
-      ref={ref}
-      href={href}
-      className={`${styles.button} ${styles[variant]} ${styles[resolvedSize]} ${className}`.trim()}
-    >
+    <Link ref={ref} href={href} className={classes}>
       <ButtonContent>{children}</ButtonContent>
       <ButtonOutline />
     </Link>
