@@ -1,7 +1,5 @@
-"use client";
-
-import { BehanceLogo, InstagramLogo, LinkedinLogo, WhatsappLogo, XLogo } from "@phosphor-icons/react";
-import { Button } from "@/components/atoms/Button";
+import { BehanceLogo, InstagramLogo, LinkedinLogo, WhatsappLogo, XLogo } from "@phosphor-icons/react/dist/ssr";
+import { ButtonLink } from "@/components/atoms/Button";
 import { BrandLogo } from "@/components/atoms/BrandLogo";
 import styles from "./MarketingFooter.module.css";
 
@@ -51,16 +49,11 @@ export function MarketingFooter() {
             </p>
           </div>
           <div className={styles.footerActions}>
-            <Button
-              type="button"
-              size="xl"
-              onClick={() => {
-                window.location.href = "mailto:hello@quickops.in";
-              }}
-            >
+            <ButtonLink href="mailto:hello@quickops.in" size="xl">
               Get in touch
-            </Button>
+            </ButtonLink>
             <a
+              className={styles.secondaryAction}
               href="https://calendly.com/malaydelwadiya3031/consulting-service"
               target="_blank"
               rel="noopener noreferrer"

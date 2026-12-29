@@ -98,8 +98,8 @@ export default async function CaseStudyDetailPage({
               <Image
                 src={study.image}
                 alt={study.imageAlt}
-                width={1200}
-                height={750}
+                width={study.imageWidth}
+                height={study.imageHeight}
                 className={styles.mediaImage}
                 priority
               />

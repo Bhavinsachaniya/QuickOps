@@ -41,6 +41,8 @@ export interface CaseStudy {
   engagementModel: string;
   image: string;
   imageAlt: string;
+  imageWidth: number;
+  imageHeight: number;
   tone: CaseStudyTone;
 }
 
@@ -119,8 +121,10 @@ export const caseStudies: readonly CaseStudy[] = [
     stack: ["Next.js", "TypeScript", "PostgreSQL"],
     timeline: "14 weeks from discovery to production cutover",
     engagementModel: "Dedicated product engineering pod",
-    image: "/projects/operations-dashboard.png",
+    image: "/projects/operations-dashboard.webp",
     imageAlt: "Operations analytics dashboard showing monthly performance charts and quarterly data tables",
+    imageWidth: 1006,
+    imageHeight: 660,
     tone: "blue",
   },
   {
@@ -184,8 +188,10 @@ export const caseStudies: readonly CaseStudy[] = [
     stack: ["React", "Node.js", "AWS"],
     timeline: "18 weeks across two phased releases",
     engagementModel: "Architecture & full-stack delivery team",
-    image: "/projects/loan-management-dashboard.png",
+    image: "/projects/loan-management-dashboard.webp",
     imageAlt: "Loan management dashboard tracking applications, borrower risk status, and reporting",
+    imageWidth: 1006,
+    imageHeight: 660,
     tone: "cyan",
   },
   {
@@ -249,8 +255,10 @@ export const caseStudies: readonly CaseStudy[] = [
     stack: ["Next.js", "TypeScript", "PostgreSQL"],
     timeline: "12 weeks from UX architecture to launch",
     engagementModel: "Design & engineering squad",
-    image: "/projects/real-estate-platform.png",
+    image: "/projects/real-estate-platform.webp",
     imageAlt: "Real estate discovery platform showing saved properties and guided tour booking",
+    imageWidth: 1004,
+    imageHeight: 660,
     tone: "peach",
   },
   {
@@ -314,8 +322,10 @@ export const caseStudies: readonly CaseStudy[] = [
     stack: ["React", "TypeScript", "AWS"],
     timeline: "10 weeks to production rollout",
     engagementModel: "Product design & engineering partner",
-    image: "/projects/mortgage-financing.png",
+    image: "/projects/mortgage-financing.webp",
     imageAlt: "Mortgage financing experience displaying side-by-side rate comparisons and advisor support",
+    imageWidth: 1004,
+    imageHeight: 660,
     tone: "lavender",
   },
 ] as const;

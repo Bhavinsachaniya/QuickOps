@@ -95,8 +95,8 @@ export function WorkSectionClient({
                     className={styles.picture}
                     src={study.image}
                     alt={study.imageAlt}
-                    width={960}
-                    height={600}
+                    width={study.imageWidth}
+                    height={study.imageHeight}
                   />
                 </div>
               </div>
