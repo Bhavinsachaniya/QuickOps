@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { BehanceLogo, InstagramLogo, LinkedinLogo, WhatsappLogo, XLogo } from "@phosphor-icons/react/dist/ssr";
 import { ButtonLink } from "@/components/atoms/Button";
 import { BrandLogo } from "@/components/atoms/BrandLogo";
@@ -28,12 +29,12 @@ const socialLinks = [
 ] as const;
 
 function resolveCompanyHref(link: string) {
-  if (link === "FAQs") return "#faq";
-  if (link === "How we work") return "#process";
+  if (link === "FAQs") return "/#faq";
+  if (link === "How we work") return "/#process";
   if (link === "Contact us") return "#contact";
-  if (link === "About QuickOps") return "#about";
-  if (link === "Our projects") return "#work";
-  return "#services";
+  if (link === "About QuickOps") return "/#about";
+  if (link === "Our projects") return "/#work";
+  return "/#services";
 }
 
 export function MarketingFooter() {
@@ -64,9 +65,9 @@ export function MarketingFooter() {
         </div>
         <div className={styles.footerInfo}>
           <div>
-            <a href="#top" className={styles.logo} aria-label="QuickOps Home">
+            <Link href="/" className={styles.logo} aria-label="QuickOps Home">
               <BrandLogo width={192} />
-            </a>
+            </Link>
             <p>Tech. Speed. Excellence.</p>
             <p>Technology consulting and digital engineering for ambitious businesses.</p>
           </div>
@@ -100,9 +101,9 @@ export function MarketingFooter() {
             <div key={column.title}>
               <h3>{column.title}</h3>
               {column.links.map((link) => (
-                <a key={link} href={resolveCompanyHref(link)}>
+                <Link key={link} href={resolveCompanyHref(link)}>
                   {link}
-                </a>
+                </Link>
               ))}
             </div>
           ))}
