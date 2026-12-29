@@ -1,2 +1,131 @@
-.section{background:#fff;border-bottom:1px solid #dedede;color:#141414;font-family:Inter,Arial,sans-serif}.container{width:min(var(--page-width, 1280px),100%);margin:0 auto;padding:96px 24px;border-left:1px solid #ececec;border-right:1px solid #ececec}.header{text-align:center;margin-bottom:48px}.header h2{font-family:Manrope,Inter,Arial,sans-serif;font-size:40px;font-weight:600;line-height:48px;letter-spacing:-1.4px;margin:0}.header p{font-size:16px;line-height:26px;color:#555;max-width:580px;margin:16px auto 0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #dedede;background:#fff;margin-inline:-32px}.cell{display:flex;flex-direction:column;align-items:flex-start;padding:48px 32px}.cell:not(:last-child){border-right:1px solid #e5e5e5}.value{font-family:Manrope,Inter,Arial,sans-serif;font-size:88px;font-weight:600;line-height:96px;letter-spacing:-4px;color:#0002d0;font-variant-numeric:tabular-nums}.bar{width:24px;height:2px;background:#0002d0;margin:12px 0 10px}.description{font-size:18px;font-weight:500;line-height:28px;max-width:285px;margin:0}@media(max-width:1023px){.cell{padding:36px 24px}.value{font-size:64px;line-height:72px;letter-spacing:-2.5px}.description{font-size:16px;line-height:24px}}@media(max-width:767px){.container{padding-top:56px;padding-bottom:56px}.header{margin-bottom:32px}.header h2{font-size:28px;line-height:36px;letter-spacing:-.9px}.grid{grid-template-columns:1fr;margin-inline:-20px}.cell{padding:24px}.cell:not(:last-child){border-right:0;border-bottom:1px solid #e5e5e5}.value{font-size:56px;line-height:64px;letter-spacing:-2px}.description{font-size:16px;line-height:24px;max-width:100%}}
+.section {
+  background: var(--color-surface-page);
+  border-bottom: 1px solid var(--color-border-strong);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+}
 
+.container {
+  width: min(var(--page-width),100%);
+  margin: 0 auto;
+  padding: var(--space-24) var(--space-6);
+  border-left: 1px solid var(--color-border-subtle);
+  border-right: 1px solid var(--color-border-subtle);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: var(--space-12);
+}
+
+.header h2 {
+  font-family: var(--font-display);
+  font-size: var(--font-size-5xl);
+  font-weight: 600;
+  line-height: var(--line-height-48);
+  letter-spacing: -1.4px;
+  margin: 0;
+}
+
+.header p {
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-26);
+  color: var(--color-text-secondary);
+  max-width: 580px;
+  margin: var(--space-4) auto 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface-page);
+  margin-inline: calc(-1 * var(--space-8));
+}
+
+.cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--space-12) var(--space-8);
+}
+
+.cell:not(:last-child) {
+  border-right: 1px solid var(--color-border-default);
+}
+
+.value {
+  font-family: var(--font-display);
+  font-size: var(--font-size-9xl);
+  font-weight: 600;
+  line-height: var(--line-height-96);
+  letter-spacing: -4px;
+  color: var(--color-action-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.bar {
+  width: 24px;
+  height: 2px;
+  background: var(--color-action-accent);
+  margin: var(--space-3) 0 var(--space-2-5);
+}
+
+.description {
+  font-size: var(--font-size-lg);
+  font-weight: 500;
+  line-height: var(--line-height-28);
+  max-width: 285px;
+  margin: 0;
+}
+
+@media(max-width:1023px) {
+  .cell {
+    padding: var(--space-9) var(--space-6);
+  }
+  .value {
+    font-size: var(--font-size-8xl);
+    line-height: var(--line-height-72);
+    letter-spacing: -2.5px;
+  }
+  .description {
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-24);
+  }
+}
+
+@media(max-width:767px) {
+  .container {
+    padding-top: var(--space-14);
+    padding-bottom: var(--space-14);
+  }
+  .header {
+    margin-bottom: var(--space-8);
+  }
+  .header h2 {
+    font-size: var(--font-size-3xl);
+    line-height: var(--line-height-36);
+    letter-spacing: -.9px;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+    margin-inline: calc(-1 * var(--space-5));
+  }
+  .cell {
+    padding: var(--space-6);
+  }
+  .cell:not(:last-child) {
+    border-right: 0;
+    border-bottom: 1px solid var(--color-border-default);
+  }
+  .value {
+    font-size: var(--font-size-7xl);
+    line-height: var(--line-height-64);
+    letter-spacing: -2px;
+  }
+  .description {
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-24);
+    max-width: 100%;
+  }
+}

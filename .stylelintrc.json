@@ -1,0 +1,48 @@
+{
+  "ignoreFiles": [
+    "src/styles/tokens/**/*.css",
+    "src/app/globals.css"
+  ],
+  "rules": {
+    "color-no-hex": [
+      true,
+      {
+        "message": "Use semantic design tokens from src/styles/tokens/semantic.css instead of raw hex colors."
+      }
+    ],
+    "declaration-property-value-disallowed-list": [
+      {
+        "/^(?:background|border|color|fill|outline|stroke)/": [
+          "/\\b(?:rgb|rgba|hsl|hsla)\\(/i"
+        ],
+        "font-family": [
+          "/^(?!var\\(--|inherit$)/"
+        ],
+        "font-size": [
+          "/^(?!var\\(--|inherit$)/"
+        ],
+        "line-height": [
+          "/^(?!var\\(--|inherit$|normal$)/"
+        ],
+        "/^border(?:-(?:top|bottom)-(?:left|right))?-radius$/": [
+          "/^(?!var\\(--)/"
+        ],
+        "box-shadow": [
+          "/^(?!none$|var\\(--)/"
+        ],
+        "/^transition/": [
+          "/\\b\\d+(?:\\.\\d+)?m?s\\b|cubic-bezier\\(/i"
+        ],
+        "/^(?:padding|margin|gap|row-gap|column-gap)(?:-|$)/": [
+          "/\\b\\d+(?:\\.\\d+)?(?:px|rem|em)\\b/"
+        ],
+        "/.*/": [
+          "/var\\([^)]*,\\s*(?:#|rgba?\\(|hsla?\\()/i"
+        ]
+      },
+      {
+        "message": "Hardcoded style values are disallowed outside src/styles/tokens/. Use var(--...) design tokens from primitives.css or semantic.css."
+      }
+    ]
+  }
+}

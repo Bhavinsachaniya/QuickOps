@@ -1,17 +1,17 @@
 .searchBar {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   width: min(310px, 100%);
-  padding-left: 13px;
-  background: var(--color-white, #fff);
-  border: 1px solid var(--line, #e8edf4);
-  border-radius: 10px;
-  color: #9aa4b4;
+  padding-left: var(--space-px-13);
+  background: var(--color-surface-page);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  color: var(--color-text-placeholder);
 }
 
 .searchBar:focus-within {
-  border-color: var(--purple, #6955d9);
+  border-color: var(--purple);
 }
 
 .inputOverride {
@@ -29,4 +29,3 @@
     width: 100%;
   }
 }
-

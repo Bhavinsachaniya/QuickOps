@@ -1,65 +1,272 @@
 :root {
   /* Neutral palette */
   --color-white: #ffffff;
+  --color-white-55: #ffffff8c;
   --color-neutral-50: #f7f7f7;
   --color-neutral-100: #f3f3f3;
+  --color-neutral-120: #f1f1f1;
+  --color-neutral-130: #f0f0f0;
+  --color-neutral-140: #eeeeee;
+  --color-neutral-145: #ededed;
   --color-neutral-150: #ececec;
   --color-neutral-200: #e5e5e5;
   --color-neutral-250: #e2e2e2;
   --color-neutral-300: #dedede;
   --color-neutral-400: #d3d3d3;
   --color-neutral-500: #777777;
+  --color-neutral-550: #6c6c6c;
   --color-neutral-600: #666666;
   --color-neutral-700: #555555;
   --color-neutral-900: #212121;
   --color-neutral-950: #141414;
+  --color-black: #000000;
+
+  /* Alpha neutrals */
+  --color-ink-alpha-05: #1414140d;
+  --color-ink-alpha-07: #14141412;
+  --color-ink-alpha-08: #14141414;
+  --color-black-alpha-16: rgba(0, 0, 0, 0.16);
 
   /* Brand & accent palette */
   --color-brand-primary: #0002d0;
   --color-brand-deep: #02029a;
   --color-brand-focus: #2455e6;
   --color-brand-tint: #f4f4ff;
+  --color-brand-tint-strong: #e5e7ff;
   --color-brand-border: #d9dcff;
+  --color-brand-border-alpha: #0002d029;
 
   /* Dashboard & auth palette */
   --color-slate-900: #202b3d;
+  --color-slate-700: #334155;
+  --color-slate-600: #64748b;
+  --color-slate-550: #6d7887;
   --color-slate-500: #788397;
+  --color-slate-400: #9aa4b4;
+  --color-slate-200: #d9e1ea;
   --color-slate-100: #e8edf4;
+  --color-slate-90: #e9eef4;
+  --color-slate-75: #edf0f4;
   --color-slate-50: #f7f9fc;
   --color-purple-600: #6955d9;
   --color-purple-100: #f0edff;
+  --color-purple-alpha-15: #6955d925;
   --color-success-bg: #e8f8ee;
   --color-success-fg: #268454;
   --color-warning-bg: #fff1e7;
   --color-warning-fg: #b66b32;
 
+  /* Badge & avatar accent palette */
+  --color-violet-bg: #eae4ff;
+  --color-violet-fg: #5638b0;
+  --color-violet-border: #5638b02e;
+  --color-cyan-bg: #dff4fa;
+  --color-cyan-fg: #065e80;
+  --color-cyan-border: #065e802e;
+  --color-peach-bg: #ffe8df;
+  --color-peach-fg: #9e3e1c;
+  --color-peach-border: #9e3e1c2e;
+  --color-mint-bg: #dcf6e7;
+  --color-mint-fg: #0f663b;
+  --color-mint-border: #0f663b2e;
+  --color-amber-bg: #fff0cf;
+  --color-amber-fg: #855304;
+  --color-amber-border: #8553042e;
+
+  --color-avatar-violet-bg: #e9e5ff;
+  --color-avatar-violet-fg: #6554ba;
+  --color-avatar-peach-bg: #ffe7da;
+  --color-avatar-peach-fg: #b46d54;
+  --color-avatar-mint-bg: #d9f3ec;
+  --color-avatar-mint-fg: #38846f;
+
+  /* Illustration & marketing card accent palette */
+  --color-illus-peach-300: #ffc4aa;
+  --color-illus-peach-200: #ffe0d1;
+  --color-illus-peach-150: #ffe4d6;
+  --color-illus-peach-100: #fff1e9;
+  --color-illus-peach-75: #fff5ef;
+  --color-illus-peach-50: #fff7f3;
+  --color-illus-peach-600: #af6949;
+  --color-illus-peach-650: #ae6a4b;
+
+  --color-illus-cyan-400: #77b9d0;
+  --color-illus-cyan-350: #85c4dc;
+  --color-illus-cyan-300: #b2e3f4;
+  --color-illus-cyan-200: #d5f0fa;
+  --color-illus-cyan-175: #d8f1f9;
+  --color-illus-cyan-150: #dcf3fa;
+  --color-illus-cyan-125: #e3f0f7;
+  --color-illus-cyan-100: #edf6fa;
+  --color-illus-cyan-75: #eef9fe;
+  --color-illus-cyan-50: #f4fbfe;
+  --color-illus-cyan-600: #398abb;
+
+  --color-illus-violet-350: #b5a6ff;
+  --color-illus-violet-300: #d1c4ff;
+  --color-illus-violet-200: #e7dfff;
+  --color-illus-violet-150: #e8e2ff;
+  --color-illus-violet-75: #f6f3ff;
+  --color-illus-violet-50: #f8f6ff;
+
+  --color-illus-blue-400: #7f9de3;
+  --color-illus-blue-350: #87a1e5;
+  --color-illus-blue-300: #b6ccff;
+  --color-illus-blue-250: #b8c7ee;
+  --color-illus-blue-200: #d8e6ff;
+  --color-illus-blue-175: #dce6ff;
+  --color-illus-blue-150: #e0e8ff;
+  --color-illus-blue-125: #e8eeff;
+  --color-illus-blue-100: #eaf0ff;
+  --color-illus-blue-75: #f3f6ff;
+  --color-illus-blue-60: #f4f7ff;
+  --color-illus-blue-50: #f5f7ff;
+  --color-illus-navy-900: #1b2140;
+  --color-illus-navy-700: #3a425c;
+
+  --color-illus-mint-300: #b9ecca;
+  --color-illus-mint-200: #d9f5e3;
+  --color-illus-mint-50: #f1fbf5;
+  --color-illus-green-400: #6ccf8f;
+  --color-illus-green-500: #22aa73;
+  --color-illus-green-600: #2f9e66;
+  --color-illus-green-800: #1f5f48;
+
+  --color-illus-amber-300: #ffda99;
+  --color-illus-amber-200: #ffecc8;
+  --color-illus-amber-50: #fff8ea;
+  --color-illus-window-red: #ff7777;
+  --color-illus-window-yellow: #ffc760;
+
   /* Typography */
   --font-sans: Inter, Arial, Helvetica, sans-serif;
   --font-display: Manrope, Inter, Arial, sans-serif;
+  --font-mono: monospace;
+
+  /* Type scale */
+  --font-size-2xs: 11px;
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-sm-md: 15px;
+  --font-size-base: 16px;
+  --font-size-base-rem: 1rem;
+  --font-size-17: 17px;
+  --font-size-lg: 18px;
+  --font-size-19: 19px;
+  --font-size-xl: 20px;
+  --font-size-2xl-sm: 22px;
+  --font-size-h2-rem: 1.45rem;
+  --font-size-2xl: 24px;
+  --font-size-27: 27px;
+  --font-size-3xl: 28px;
+  --font-size-4xl: 32px;
+  --font-size-5xl: 40px;
+  --font-size-5xl-md: 44px;
+  --font-size-6xl: 48px;
+  --font-size-7xl: 56px;
+  --font-size-8xl: 64px;
+  --font-size-9xl: 88px;
+  --font-size-fluid-h1: clamp(2rem, 3vw, 2.75rem);
+  --font-size-fluid-cta: clamp(32px, 4vw, 48px);
+  --font-size-fluid-hero: clamp(34px, 6.4vw, 72px);
+
+  /* Line heights */
+  --line-height-tight-hero: 1.08;
+  --line-height-tight-mobile: 1.14;
+  --line-height-snug: 1.2;
+  --line-height-relaxed-sm: 1.55;
+  --line-height-relaxed: 1.6;
+  --line-height-12: 12px;
+  --line-height-16: 16px;
+  --line-height-18: 18px;
+  --line-height-20: 20px;
+  --line-height-21-43: 21.43px;
+  --line-height-22: 22px;
+  --line-height-23: 23px;
+  --line-height-24: 24px;
+  --line-height-25: 25px;
+  --line-height-26: 26px;
+  --line-height-28: 28px;
+  --line-height-29: 29px;
+  --line-height-32: 32px;
+  --line-height-34: 34px;
+  --line-height-36: 36px;
+  --line-height-38: 38px;
+  --line-height-40: 40px;
+  --line-height-48: 48px;
+  --line-height-52: 52px;
+  --line-height-56: 56px;
+  --line-height-64: 64px;
+  --line-height-72: 72px;
+  --line-height-96: 96px;
 
   /* Spacing scale */
+  --space-px-1: 1px;
+  --space-0-5: 2px;
+  --space-px-3: 3px;
   --space-1: 4px;
+  --space-px-5: 5px;
+  --space-px-5-7: 5.7px;
+  --space-1-5: 6px;
+  --space-px-7: 7px;
   --space-2: 8px;
+  --space-px-9: 9px;
+  --space-2-5: 10px;
+  --space-px-11: 11px;
   --space-3: 12px;
+  --space-px-13: 13px;
+  --space-3-5: 14px;
+  --space-px-15: 15px;
   --space-4: 16px;
+  --space-px-17: 17px;
+  --space-4-5: 18px;
+  --space-px-19: 19px;
   --space-5: 20px;
+  --space-5-5: 22px;
   --space-6: 24px;
+  --space-px-25: 25px;
+  --space-7-5: 30px;
   --space-8: 32px;
+  --space-9: 36px;
+  --space-10: 40px;
+  --space-10-5: 42px;
+  --space-11: 44px;
   --space-12: 48px;
+  --space-14: 56px;
   --space-16: 64px;
+  --space-px-65: 65px;
+  --space-20: 80px;
+  --space-22-5: 90px;
   --space-24: 96px;
+  --space-25: 100px;
 
   /* Radii */
   --radius-none: 0px;
+  --radius-2xs: 2px;
+  --radius-xs: 3px;
   --radius-sm: 4px;
+  --radius-md-sm: 8px;
   --radius-md: 10px;
-  --radius-lg: 15px;
+  --radius-lg: 12px;
+  --radius-circle: 50%;
   --radius-full: 999px;
+
+  /* Shadows */
+  --shadow-button-primary: 0 4.285714px 17.14px var(--color-black-alpha-16);
+  --shadow-input-focus: 0 0 0 3px var(--color-purple-alpha-15);
+  --shadow-card-subtle: 0 2px 7px var(--color-ink-alpha-07);
+  --shadow-card-elevated: 0 8px 20px var(--color-ink-alpha-07), 0 1px 3px var(--color-ink-alpha-05);
 
   /* Motion */
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-decelerate: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-default: ease;
+  --ease-out: ease-out;
   --duration-fast: 160ms;
+  --duration-quick: 180ms;
+  --duration-medium: 200ms;
   --duration-base: 220ms;
+  --duration-moderate: 280ms;
+  --duration-snappy: 300ms;
   --duration-slow: 340ms;
 }
-

@@ -2,31 +2,32 @@
   position: sticky;
   top: 0;
   z-index: 20;
-  border-bottom: 1px solid var(--border, #e5e5e5);
-  background: repeating-linear-gradient(111.8deg, transparent 0 3px, #ececec 3px 4px), #fff;
+  border-bottom: 1px solid var(--color-border-default);
+  background: repeating-linear-gradient(111.8deg, transparent 0 3px, var(--color-border-subtle) 3px 4px),
+    var(--color-surface-page);
 }
 
 .container {
-  width: min(var(--page-width, 1280px), 100%);
+  width: min(var(--page-width), 100%);
   margin: 0 auto;
   min-height: 64px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
-  padding-left: 32px;
-  padding-right: 32px;
-  background: #fff;
-  border-left: 1px solid #ececec;
-  border-right: 1px solid #ececec;
+  gap: var(--space-6);
+  padding-left: var(--space-8);
+  padding-right: var(--space-8);
+  background: var(--color-surface-page);
+  border-left: 1px solid var(--color-border-subtle);
+  border-right: 1px solid var(--color-border-subtle);
 }
 
 .logo {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-2-5);
   font-family: var(--font-display);
-  font-size: 20px;
+  font-size: var(--font-size-xl);
   font-weight: 700;
   white-space: nowrap;
   letter-spacing: -0.5px;
@@ -35,16 +36,16 @@
 .desktopNav {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 14px;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
   font-weight: 500;
 }
 
 .desktopNav a {
   position: relative;
   z-index: 1;
-  padding: 8px 14px;
-  transition: color 180ms ease;
+  padding: var(--space-2) var(--space-3-5);
+  transition: color var(--duration-quick) var(--ease-default);
 }
 
 .desktopNav a::before {
@@ -52,11 +53,13 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: #f4f4ff;
-  border: 1px solid #d9dcff;
+  background: var(--color-surface-brand-tint);
+  border: 1px solid var(--color-border-brand);
   opacity: 0;
   transform: scale(0.82);
-  transition: transform 220ms cubic-bezier(0.2, 0, 0, 1), opacity 180ms ease;
+  transition:
+    transform var(--duration-base) var(--ease-standard),
+    opacity var(--duration-quick) var(--ease-default);
 }
 
 .desktopNav a:hover::before,
@@ -67,7 +70,7 @@
 
 .desktopNav a:hover,
 .desktopNav a:focus-visible {
-  color: #0002d0;
+  color: var(--color-action-accent);
 }
 
 .navActions {
@@ -76,7 +79,7 @@
 }
 
 .ctaWrap a {
-  font-size: 14px;
+  font-size: var(--font-size-sm);
 }
 
 @media (max-width: 850px) {
@@ -87,13 +90,13 @@
 
 @media (max-width: 767px) {
   .navbar {
-    background: #fff;
+    background: var(--color-surface-page);
   }
 
   .container {
-    padding-left: 20px;
-    padding-right: 20px;
-    gap: 12px;
+    padding-left: var(--space-5);
+    padding-right: var(--space-5);
+    gap: var(--space-3);
   }
 }
 
@@ -104,7 +107,6 @@
   }
 
   .ctaWrap a {
-    font-size: 12px;
+    font-size: var(--font-size-xs);
   }
 }
-

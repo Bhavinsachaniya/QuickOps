@@ -1,24 +1,23 @@
 .badge {
   display: inline-flex;
   align-items: center;
-  border-radius: 999px;
-  padding: 5px 10px;
-  font-size: 14px;
+  border-radius: var(--radius-full);
+  padding: var(--space-px-5) var(--space-2-5);
+  font-size: var(--font-size-sm);
   font-weight: 700;
   letter-spacing: 0.04em;
-  background: var(--purple-light, #f0edff);
-  color: var(--purple, #6955d9);
+  background: var(--purple-light);
+  color: var(--purple);
 }
 
 .success {
-  background: var(--color-success-bg, #e8f8ee);
-  color: var(--color-success-fg, #268454);
+  background: var(--color-status-success-bg);
+  color: var(--color-status-success-fg);
   letter-spacing: 0;
 }
 
 .warning {
-  background: var(--color-warning-bg, #fff1e7);
-  color: var(--color-warning-fg, #b66b32);
+  background: var(--color-status-warning-bg);
+  color: var(--color-status-warning-fg);
   letter-spacing: 0;
 }
-
