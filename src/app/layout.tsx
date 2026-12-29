@@ -10,8 +10,12 @@ import "@fontsource/manrope/700.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "QuickOps — Technology Consulting & Digital Engineering",
-  description: "QuickOps brings strategy, design and engineering together to build dependable digital products.",
+  title: {
+    default: "QuickOps — Technology Consulting & Digital Engineering",
+    template: "%s | QuickOps",
+  },
+  description:
+    "QuickOps brings strategy, design and engineering together to build dependable digital products.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

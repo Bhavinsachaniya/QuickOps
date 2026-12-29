@@ -16,10 +16,10 @@ export function HeroSection() {
           products for ambitious businesses.
         </p>
         <div className={styles.heroActions}>
-          <ButtonLink href="#contact" size="xl">
+          <ButtonLink href="/contact" size="xl">
             Start a project
           </ButtonLink>
-          <ButtonLink href="#work" size="xl" variant="secondary">
+          <ButtonLink href="/work" size="xl" variant="secondary">
             Explore our work
           </ButtonLink>
         </div>

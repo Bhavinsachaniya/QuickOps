@@ -1,15 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { faqs } from "@/features/marketing/data/faqs";
 import styles from "./FaqSection.module.css";
-
-const faqs = [
-  ["What types of projects does QuickOps work on?", "We work on a range of digital products, including new product development, platform modernisation, web and mobile applications, and integrations that connect your systems and data."],
-  ["Can QuickOps help with both design and development?", "Yes. Our teams combine product strategy, UI/UX design, software engineering and cloud infrastructure so design and implementation stay aligned from initial discovery through release."],
-  ["How do you approach new projects?", "Every engagement begins with structured discovery to clarify business objectives, technical constraints and priorities before moving into experience design, iterative engineering and ongoing support."],
-  ["Can I work with QuickOps as an international client?", "Yes. We collaborate with organisations across regions using clear documentation, scheduled overlapping working sessions and transparent milestone tracking."],
-  ["How can I request a project estimate?", "Start a conversation with a brief overview of your goals and timeline. We will schedule an initial discussion to review requirements and prepare a tailored proposal."],
-] as const;
 
 export function FaqSection() {
   const faqRef = useRef<HTMLDivElement>(null);
@@ -37,7 +30,10 @@ export function FaqSection() {
 
         $faq.find("details[open]").each((_, openItem) => {
           const $openItem = $(openItem);
-          $openItem.children("p").stop(true, true).slideUp(duration, () => $openItem.prop("open", false));
+          $openItem
+            .children("p")
+            .stop(true, true)
+            .slideUp(duration, () => $openItem.prop("open", false));
         });
         $item.prop("open", true);
         $answer.stop(true, true).hide().slideDown(duration);
@@ -60,13 +56,13 @@ export function FaqSection() {
       <div className={styles.container}>
         <div ref={faqRef} className={styles.faq}>
           <h2 id="faq-heading">Frequently asked questions</h2>
-          {faqs.map(([question, answer], index) => (
-            <details key={question} open={index === 0}>
+          {faqs.map((item, index) => (
+            <details key={item.question} open={index === 0}>
               <summary>
-                {question}
+                {item.question}
                 <span className={styles.faqIcon} aria-hidden="true" />
               </summary>
-              <p>{answer}</p>
+              <p>{item.answer}</p>
             </details>
           ))}
         </div>
@@ -74,4 +70,3 @@ export function FaqSection() {
     </section>
   );
 }
-

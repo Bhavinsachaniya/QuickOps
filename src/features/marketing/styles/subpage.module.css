@@ -1,0 +1,375 @@
+.section {
+  background: repeating-linear-gradient(111.8deg, transparent 0 3px, #ececec 3px 4px), #fff;
+}
+
+.container {
+  width: min(var(--page-width, 1280px), 100%);
+  margin: 0 auto;
+  padding: 64px 32px;
+  background: #fff;
+  border-left: 1px solid #ececec;
+  border-right: 1px solid #ececec;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 36px;
+}
+
+.sectionHeader h2 {
+  margin-bottom: 10px;
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: #141414;
+}
+
+.sectionHeader p {
+  max-width: 640px;
+  margin-bottom: 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #555;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-action-primary, #02029a);
+}
+
+/* Grids */
+.gridTwo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.gridThree {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.gridFour {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.detailLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr);
+  gap: 36px;
+  align-items: start;
+}
+
+/* Cards */
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 28px;
+  border: 1px solid #e5e5e5;
+  background: #fff;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.cardInteractive:hover {
+  border-color: var(--color-action-primary, #02029a);
+  background: #fafaff;
+}
+
+.card h3 {
+  margin-bottom: 10px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #141414;
+}
+
+.card p {
+  margin-bottom: 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #555;
+}
+
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid #f0f0f0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--color-action-primary, #02029a);
+}
+
+.panel {
+  padding: 28px;
+  border: 1px solid #e5e5e5;
+  background: #fafafa;
+}
+
+.panel h3 {
+  margin-bottom: 14px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #141414;
+}
+
+.panel p {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #555;
+}
+
+/* Lists & Tags */
+.checkList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.checkList li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #333;
+}
+
+.checkIcon {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: var(--color-action-primary, #02029a);
+}
+
+.tagList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border: 1px solid #e5e5e5;
+  background: #f7f7f7;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #333;
+}
+
+/* Media preview */
+.mediaFrame {
+  border: 1px solid #e5e5e5;
+  background: #f7f7f7;
+  padding: 20px;
+  margin-bottom: 28px;
+}
+
+.mediaFrame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 18px 0;
+  border-top: 1px solid #ececec;
+  border-bottom: 1px solid #ececec;
+  margin-bottom: 28px;
+}
+
+.metaItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.metaLabel {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #777;
+}
+
+.metaValue {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #141414;
+}
+
+/* Prose / Articles / Legal */
+.prose {
+  max-width: 780px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.prose h2 {
+  margin-bottom: 12px;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #141414;
+}
+
+.prose p {
+  margin-bottom: 12px;
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: #444;
+}
+
+.prose p:last-child {
+  margin-bottom: 0;
+}
+
+/* Form */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #212121;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #d8d8d8;
+  background: #fff;
+  font-family: inherit;
+  font-size: 14.5px;
+  color: #141414;
+  transition: border-color 160ms ease;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--color-action-primary, #02029a);
+}
+
+.field textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+.formNotice {
+  padding: 20px;
+  border: 1px solid #c7d2fe;
+  background: #f4f4ff;
+  color: #141414;
+}
+
+.formNotice h3 {
+  margin-bottom: 6px;
+  font-size: 18px;
+}
+
+.formNotice p {
+  margin-bottom: 0;
+  font-size: 14.5px;
+  color: #444;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-action-primary, #02029a);
+}
+
+.notFoundBox {
+  max-width: 640px;
+  padding: 40px 0;
+}
+
+.notFoundCode {
+  display: inline-block;
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-action-primary, #02029a);
+}
+
+@media (max-width: 960px) {
+  .gridThree,
+  .gridFour {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .detailLayout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    background: #fff;
+  }
+
+  .container {
+    padding: 44px 20px;
+  }
+
+  .sectionHeader {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .gridTwo,
+  .gridThree,
+  .gridFour,
+  .formRow {
+    grid-template-columns: 1fr;
+  }
+}

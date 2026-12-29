@@ -1,19 +1,5 @@
+import { trustedTeams } from "@/features/marketing/data/trusted-teams";
 import styles from "./TrustedTeamsSection.module.css";
-
-const trustedTeams = [
-  "orchestra",
-  "hospitable",
-  "Juicebox",
-  "netcraft",
-  "Mine",
-  "AstrisNexus",
-  "kira",
-  "Flow",
-  "VOCALVIDEO",
-  "Framer",
-  "contra",
-  "TeachFX",
-] as const;
 
 export function TrustedTeamsSection() {
   return (
@@ -29,4 +15,3 @@ export function TrustedTeamsSection() {
     </section>
   );
 }
-
