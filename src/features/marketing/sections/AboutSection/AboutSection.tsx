@@ -1,4 +1,12 @@
-import { Code, Handshake, Infinity as InfinityIcon, Lightning, Stack, Target } from "@phosphor-icons/react/dist/ssr";
+import {
+  Code,
+  Handshake,
+  Infinity as InfinityIcon,
+  Lightning,
+  ShieldCheck,
+  Stack,
+  Target,
+} from "@phosphor-icons/react/dist/ssr";
 import { ButtonLink } from "@/components/atoms/Button";
 import styles from "./AboutSection.module.css";
 
@@ -9,6 +17,13 @@ const benefits = [
   { title: "Performance and accessibility", copy: "High-quality, inclusive digital products that work well for everyone.", tone: "cyan" },
   { title: "Transparent collaboration", copy: "Open communication, clear processes and shared progress throughout.", tone: "mint" },
   { title: "Long-term product support", copy: "Ongoing care, improvements and technical guidance as your needs evolve.", tone: "amber" },
+] as const;
+
+const enterpriseStandards = [
+  "ISO 27001 aligned",
+  "CI/CD audited",
+  "OWASP secure SDLC",
+  "Dedicated SLA teams",
 ] as const;
 
 function BenefitIcon({ index }: { index: number }) {
@@ -22,5 +37,42 @@ function BenefitIcon({ index }: { index: number }) {
 }
 
 export function AboutSection() {
-  return <section id="about" className={styles.section} aria-labelledby="about-heading"><div className={styles.container}><div className={styles.header}><h2 id="about-heading">Why work with QuickOps?</h2><ButtonLink href="#contact" variant="secondary">Get in touch</ButtonLink></div><div className={styles.grid}>{benefits.map((benefit, index) => <article className={styles.card} key={benefit.title}><span className={`${styles.icon} ${styles[benefit.tone]}`}><BenefitIcon index={index} /></span><div><h3>{benefit.title}</h3><p>{benefit.copy}</p></div></article>)}</div></div></section>;
+  return (
+    <section id="about" className={styles.section} aria-labelledby="about-heading">
+      <div className={styles.container}>
+        <div className={styles.header}>
+          <h2 id="about-heading">Why work with QuickOps?</h2>
+          <ButtonLink href="#contact" variant="secondary">
+            Get in touch
+          </ButtonLink>
+        </div>
+        <div className={styles.grid}>
+          {benefits.map((benefit, index) => (
+            <article className={styles.card} key={benefit.title}>
+              <span className={`${styles.icon} ${styles[benefit.tone]}`}>
+                <BenefitIcon index={index} />
+              </span>
+              <div>
+                <h3>{benefit.title}</h3>
+                <p>{benefit.copy}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+        <div className={styles.credentialsStrip} aria-label="Enterprise engineering and security standards">
+          <div className={styles.credentialsLabel}>
+            <ShieldCheck size={16} weight="bold" aria-hidden="true" />
+            <span>Enterprise standards:</span>
+          </div>
+          <ul className={styles.credentialsList}>
+            {enterpriseStandards.map((standard) => (
+              <li key={standard} className={styles.credentialsItem}>
+                {standard}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
 }
