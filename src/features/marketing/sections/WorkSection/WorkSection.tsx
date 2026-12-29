@@ -44,6 +44,10 @@ export function WorkSection() {
                       className={styles.picture}
                       src={project.image}
                       alt={project.imageDescription}
+                      width={project.width}
+                      height={project.height}
+                      loading="lazy"
+                      decoding="async"
                     />
                   </div>
                 </Link>

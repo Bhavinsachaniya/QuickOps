@@ -41,7 +41,12 @@ export function MarketingFooter() {
             <ButtonLink href="/contact" size="xl">
               Get in touch
             </ButtonLink>
-            <a href={contactDetails.calendlyHref} target="_blank" rel="noopener noreferrer">
+            <a
+              className={styles.secondaryAction}
+              href={contactDetails.calendlyHref}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Schedule a meeting
             </a>
           </div>

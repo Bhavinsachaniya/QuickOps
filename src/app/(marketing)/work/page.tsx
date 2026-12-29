@@ -48,8 +48,8 @@ export default function WorkPage() {
                     <Image
                       src={project.image}
                       alt={project.imageDescription}
-                      width={960}
-                      height={640}
+                      width={project.width}
+                      height={project.height}
                     />
                   </div>
                   <span className={styles.eyebrow}>{project.clientSector}</span>

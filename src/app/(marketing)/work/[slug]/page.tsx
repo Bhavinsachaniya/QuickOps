@@ -59,8 +59,8 @@ export default async function WorkDetailPage({ params }: WorkDetailPageProps) {
             <Image
               src={project.image}
               alt={project.imageDescription}
-              width={1200}
-              height={760}
+              width={project.width}
+              height={project.height}
             />
           </div>
 
