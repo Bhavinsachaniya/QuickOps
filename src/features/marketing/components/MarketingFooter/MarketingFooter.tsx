@@ -1,6 +1,4 @@
-"use client";
-
-import { Button } from "@/components/atoms/Button";
+import { ButtonLink } from "@/components/atoms/Button";
 import { BrandLogo } from "@/components/atoms/BrandLogo";
 import { Icon } from "@/components/atoms/Icon";
 import { Typography } from "@/components/atoms/Typography";
@@ -47,16 +45,11 @@ export function MarketingFooter() {
             </Typography>
           </div>
           <div className={styles.footerActions}>
-            <Button
-              type="button"
-              size="xl"
-              onClick={() => {
-                window.location.href = "mailto:hello@quickops.in";
-              }}
-            >
+            <ButtonLink href="mailto:hello@quickops.in" size="xl">
               Get in touch
-            </Button>
+            </ButtonLink>
             <a
+              className={styles.secondaryAction}
               href="https://calendly.com/malaydelwadiya3031/consulting-service"
               target="_blank"
               rel="noopener noreferrer"

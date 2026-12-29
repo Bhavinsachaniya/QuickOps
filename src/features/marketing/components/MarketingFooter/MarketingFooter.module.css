@@ -33,7 +33,7 @@
   text-align: right;
 }
 
-.footerActions > a {
+.footerActions > .secondaryAction {
   font-size: 14px;
   text-decoration: none;
 }
@@ -74,7 +74,10 @@
   font-size: 22px;
 }
 
-.footer a:hover {
+.secondaryAction:hover,
+.footerInfo a:hover,
+.footerColumns a:hover,
+.legal a:hover {
   color: #0002d0;
 }
 

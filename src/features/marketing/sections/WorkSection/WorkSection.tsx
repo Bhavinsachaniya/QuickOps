@@ -11,32 +11,40 @@ const projects = [
     title: "Operations analytics dashboard",
     description: "A conceptual operations workspace featuring monthly performance charts, metric breakdowns and quarterly data tables for team visibility.",
     tags: ["Product design", "Engineering", "Data tables"],
-    image: "/projects/operations-dashboard.png",
+    image: "/projects/operations-dashboard.webp",
     imageDescription: "Operations analytics dashboard displayed on a tablet",
+    width: 1006,
+    height: 660,
     tone: "blue",
   },
   {
     title: "Real estate discovery platform",
     description: "A digital home search experience with saved properties, property details and guided tours across devices.",
     tags: ["Real estate", "Web application"],
-    image: "/projects/real-estate-platform.png",
+    image: "/projects/real-estate-platform.webp",
     imageDescription: "Saved homes platform displayed on a laptop",
+    width: 1004,
+    height: 660,
     tone: "peach",
   },
   {
     title: "Loan management dashboard",
     description: "A financial operations dashboard for tracking customers, applications, reports and loan activity.",
     tags: ["Finance", "Dashboard", "Data visualisation"],
-    image: "/projects/loan-management-dashboard.png",
+    image: "/projects/loan-management-dashboard.webp",
     imageDescription: "Loan management dashboard displayed on a desktop monitor",
+    width: 1006,
+    height: 660,
     tone: "cyan",
   },
   {
     title: "Mortgage financing experience",
     description: "A financing interface that helps customers compare mortgage options and connect with support.",
     tags: ["Fintech", "Product design", "Web application"],
-    image: "/projects/mortgage-financing.png",
+    image: "/projects/mortgage-financing.webp",
     imageDescription: "Mortgage financing options displayed on a monitor",
+    width: 1004,
+    height: 660,
     tone: "lavender",
   },
 ] as const;
@@ -84,6 +92,10 @@ export function WorkSection() {
                       className={styles.picture}
                       src={project.image}
                       alt={project.imageDescription}
+                      width={project.width}
+                      height={project.height}
+                      loading="lazy"
+                      decoding="async"
                     />
                   </div>
                 </div>
