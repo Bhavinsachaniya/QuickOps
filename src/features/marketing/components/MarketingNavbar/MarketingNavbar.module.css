@@ -73,15 +73,111 @@
 .navActions {
   display: flex;
   align-items: center;
+  gap: 10px;
 }
 
 .ctaWrap a {
   font-size: 14px;
 }
 
+.menuButton {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid var(--border, #e5e5e5);
+  background: #fff;
+  color: var(--text, #141414);
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.menuButton:hover,
+.menuButton:focus-visible {
+  background: #f4f4ff;
+  border-color: #d9dcff;
+  color: #0002d0;
+}
+
+.mobileDrawer {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #fff;
+  border-bottom: 1px solid var(--border, #e5e5e5);
+  box-shadow: 0 12px 32px rgba(20, 20, 20, 0.08);
+}
+
+.mobileDrawer[hidden] {
+  display: none;
+}
+
+.mobileDrawerInner {
+  width: min(var(--page-width, 1280px), 100%);
+  margin: 0 auto;
+  padding: 12px 32px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: #fff;
+  border-left: 1px solid #ececec;
+  border-right: 1px solid #ececec;
+}
+
+.mobileNavLink {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 12px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text, #141414);
+  border-bottom: 1px solid #f0f0f0;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.mobileNavLink:hover,
+.mobileNavLink:focus-visible {
+  background: #f4f4ff;
+  color: #0002d0;
+}
+
+.drawerCta {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 16px;
+  font-size: 15px;
+  font-weight: 600;
+  background: #0002d0;
+  color: #fff;
+  border: 1px solid #0002d0;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.drawerCta:hover,
+.drawerCta:focus-visible {
+  background: #0001a8;
+  border-color: #0001a8;
+}
+
 @media (max-width: 850px) {
   .desktopNav {
     display: none;
+  }
+
+  .menuButton {
+    display: inline-flex;
+  }
+
+  .mobileDrawer:not([hidden]) {
+    display: block;
   }
 }
 
@@ -95,12 +191,31 @@
     padding-right: 20px;
     gap: 12px;
   }
+
+  .mobileDrawerInner {
+    padding: 12px 20px 20px;
+    border-left: 0;
+    border-right: 0;
+  }
 }
 
 @media (max-width: 600px) {
+  .container {
+    width: 100%;
+    border-left: 0;
+    border-right: 0;
+    padding-left: 16px;
+    padding-right: 16px;
+    gap: 8px;
+  }
+
   .logo svg {
-    width: 136px;
+    width: 120px;
     height: auto;
+  }
+
+  .navActions {
+    gap: 8px;
   }
 
   .ctaWrap a {
