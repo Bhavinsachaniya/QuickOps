@@ -1,7 +1,60 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import styles from "./TestimonialsSection.module.css";
+
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+
+function subscribeReducedMotion(onStoreChange: () => void) {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+    return () => {};
+  }
+  const mediaQuery = window.matchMedia(REDUCED_MOTION_QUERY);
+  mediaQuery.addEventListener?.("change", onStoreChange);
+  return () => mediaQuery.removeEventListener?.("change", onStoreChange);
+}
+
+function getReducedMotionSnapshot() {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+    return false;
+  }
+  return window.matchMedia(REDUCED_MOTION_QUERY).matches;
+}
+
+function getReducedMotionServerSnapshot() {
+  return false;
+}
+
+function subscribePageVisible(onStoreChange: () => void) {
+  if (typeof document === "undefined") {
+    return () => {};
+  }
+  document.addEventListener("visibilitychange", onStoreChange);
+  return () => document.removeEventListener("visibilitychange", onStoreChange);
+}
+
+function getPageVisibleSnapshot() {
+  if (typeof document === "undefined") {
+    return true;
+  }
+  return !document.hidden;
+}
+
+function getPageVisibleServerSnapshot() {
+  return true;
+}
+
+function subscribeNoop() {
+  return () => {};
+}
+
+function getHasIntersectionObserverSnapshot() {
+  return typeof IntersectionObserver !== "undefined";
+}
+
+function getHasIntersectionObserverServerSnapshot() {
+  return true;
+}
 
 type Testimonial = { name: string; quote: string; author: string; role: string };
 
@@ -24,79 +77,127 @@ function PartnerMark({ name }: { name: string }) {
 }
 
 export function TestimonialsSection() {
-  const [active, setActive] = useState(3);
   const sectionRef = useRef<HTMLElement>(null);
+  const [active, setActive] = useState(3);
+  const [pauseOverride, setPauseOverride] = useState<boolean | null>(null);
+  const [isHovered, setIsHovered] = useState(false);
+  const [isFocused, setIsFocused] = useState(false);
+  const [observedInView, setObservedInView] = useState(false);
+  const prefersReducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotionSnapshot,
+    getReducedMotionServerSnapshot,
+  );
+  const isPageVisible = useSyncExternalStore(
+    subscribePageVisible,
+    getPageVisibleSnapshot,
+    getPageVisibleServerSnapshot,
+  );
+  const hasIntersectionObserver = useSyncExternalStore(
+    subscribeNoop,
+    getHasIntersectionObserverSnapshot,
+    getHasIntersectionObserverServerSnapshot,
+  );
+
   useEffect(() => {
     const section = sectionRef.current;
-    if (!section) return;
-    let disposed = false;
-    let timer: number | undefined;
-    let unbind = () => {};
-
-    import("jquery").then(({ default: $ }) => {
-      if (disposed) return;
-      const $section = $(section);
-      const hasIntersectionObserver = typeof IntersectionObserver !== "undefined";
-      const motionQuery =
-        typeof window.matchMedia === "function"
-          ? window.matchMedia("(prefers-reduced-motion: reduce)")
-          : null;
-      let hovering = false;
-      let focused = false;
-      let inView = !hasIntersectionObserver;
-      let pageVisible = !document.hidden;
-      let reducedMotion = motionQuery?.matches ?? false;
-      const pause = () => {
-        window.clearInterval(timer);
-        timer = undefined;
-      };
-      const sync = () => {
-        pause();
-        if (inView && pageVisible && !reducedMotion && !hovering && !focused) {
-          timer = window.setInterval(() => setActive((index) => (index + 1) % testimonials.length), 5000);
-        }
-      };
-      const observer = hasIntersectionObserver
-        ? new IntersectionObserver((entries) => {
-            const nextInView = Boolean(entries[entries.length - 1]?.isIntersecting);
-            if (nextInView === inView) return;
-            inView = nextInView;
-            sync();
-          })
-        : null;
-      observer?.observe(section);
-      const handleVisibilityChange = () => {
-        pageVisible = !document.hidden;
-        sync();
-      };
-      const handleMotionChange = (event: MediaQueryListEvent) => {
-        reducedMotion = event.matches;
-        sync();
-      };
-      document.addEventListener("visibilitychange", handleVisibilityChange);
-      motionQuery?.addEventListener?.("change", handleMotionChange);
-      $section.on("mouseenter.quickopsTestimonials", () => { hovering = true; sync(); });
-      $section.on("mouseleave.quickopsTestimonials", () => { hovering = false; sync(); });
-      $section.on("focusin.quickopsTestimonials", () => { focused = true; sync(); });
-      $section.on("focusout.quickopsTestimonials", (event) => {
-        focused = event.relatedTarget instanceof Node && section.contains(event.relatedTarget);
-        sync();
-      });
-      sync();
-      unbind = () => {
-        pause();
-        observer?.disconnect();
-        document.removeEventListener("visibilitychange", handleVisibilityChange);
-        motionQuery?.removeEventListener?.("change", handleMotionChange);
-        $section.off(".quickopsTestimonials");
-      };
+    if (!section || !hasIntersectionObserver) return;
+    const observer = new IntersectionObserver((entries) => {
+      const nextInView = Boolean(entries[entries.length - 1]?.isIntersecting);
+      setObservedInView(nextInView);
     });
-    return () => {
-      disposed = true;
-      unbind();
-    };
-  }, []);
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, [hasIntersectionObserver]);
+
+  const isInView = !hasIntersectionObserver || observedInView;
+  const isPaused = pauseOverride ?? prefersReducedMotion;
+  const isAutoRotating = !isPaused && !isHovered && !isFocused;
+  const shouldRunTimer = isAutoRotating && isInView && isPageVisible;
+
+  useEffect(() => {
+    if (!shouldRunTimer) return;
+    const timer = window.setInterval(() => {
+      setActive((index) => (index + 1) % testimonials.length);
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, [shouldRunTimer]);
   const current = testimonials[active];
-  const choices = (start: number, end: number) => <div className={styles.choices}>{testimonials.slice(start, end).map((item, offset) => <button type="button" key={item.name} aria-label={`View testimonial from ${item.name}`} aria-pressed={active === start + offset} onClick={() => setActive(start + offset)}><PartnerMark name={item.name} /></button>)}</div>;
-  return <section ref={sectionRef} id="testimonials" className={styles.section} aria-label="Client testimonials"><div className={styles.container}><div className={styles.grid}>{choices(0, 3)}<div className={styles.quoteArea} aria-live="polite"><div key={active} className={styles.quoteInner}><blockquote>“{current.quote}”</blockquote><div className={styles.author}><span className={styles.initials} aria-hidden="true">{current.author.split(" ").map((part) => part[0]).join("")}</span><strong>{current.author}</strong><span>{current.role}</span></div></div></div>{choices(3, 6)}</div></div></section>;
+  const choices = (start: number, end: number) => (
+    <div className={styles.choices}>
+      {testimonials.slice(start, end).map((item, offset) => (
+        <button
+          type="button"
+          key={item.name}
+          aria-label={`View testimonial from ${item.name}`}
+          aria-pressed={active === start + offset}
+          onClick={() => setActive(start + offset)}
+        >
+          <PartnerMark name={item.name} />
+        </button>
+      ))}
+    </div>
+  );
+
+  return (
+    <section
+      ref={sectionRef}
+      id="testimonials"
+      className={styles.section}
+      aria-label="Client testimonials"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      onFocus={() => setIsFocused(true)}
+      onBlur={(event) => {
+        setIsFocused(
+          event.relatedTarget instanceof Node &&
+            event.currentTarget.contains(event.relatedTarget),
+        );
+      }}
+    >
+      <div className={styles.container}>
+        <div className={styles.controls}>
+          <button
+            type="button"
+            className={styles.pauseButton}
+            onClick={() => setPauseOverride(!isPaused)}
+          >
+            {isPaused ? (
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+                <path d="M2.5 1.75 10.25 6 2.5 10.25V1.75Z" />
+              </svg>
+            ) : (
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+                <rect x="2.25" y="1.75" width="2.5" height="8.5" rx="0.5" />
+                <rect x="7.25" y="1.75" width="2.5" height="8.5" rx="0.5" />
+              </svg>
+            )}
+            <span>{isPaused ? "Play testimonials" : "Pause testimonials"}</span>
+          </button>
+        </div>
+        <div className={styles.grid}>
+          {choices(0, 3)}
+          <div
+            className={styles.quoteArea}
+            tabIndex={0}
+            role="region"
+            aria-label="Selected testimonial"
+            aria-live={isAutoRotating ? "off" : "polite"}
+          >
+            <div key={active} className={styles.quoteInner}>
+              <blockquote>“{current.quote}”</blockquote>
+              <div className={styles.author}>
+                <span className={styles.initials} aria-hidden="true">
+                  {current.author.split(" ").map((part) => part[0]).join("")}
+                </span>
+                <strong>{current.author}</strong>
+                <span>{current.role}</span>
+              </div>
+            </div>
+          </div>
+          {choices(3, 6)}
+        </div>
+      </div>
+    </section>
+  );
 }
