@@ -8,7 +8,7 @@ const SOURCE_DIR = path.resolve(__dirname, "..", "public", "projects");
 const OUTPUT_DIR = path.join(SOURCE_DIR, "optimized");
 
 const TARGET_WIDTHS = [480, 640, 1024];
-const SOURCE_EXTENSIONS = new Set([".png", ".jpg", ".jpeg"]);
+const SOURCE_EXTENSIONS = new Set([".png", ".jpg", ".jpeg", ".webp"]);
 const FORMATS = [
   {
     extension: "avif",

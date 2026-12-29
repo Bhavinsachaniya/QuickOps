@@ -36,15 +36,45 @@ export function TestimonialsSection() {
     import("jquery").then(({ default: $ }) => {
       if (disposed) return;
       const $section = $(section);
+      const hasIntersectionObserver = typeof IntersectionObserver !== "undefined";
+      const motionQuery =
+        typeof window.matchMedia === "function"
+          ? window.matchMedia("(prefers-reduced-motion: reduce)")
+          : null;
       let hovering = false;
       let focused = false;
-      const pause = () => window.clearInterval(timer);
+      let inView = !hasIntersectionObserver;
+      let pageVisible = !document.hidden;
+      let reducedMotion = motionQuery?.matches ?? false;
+      const pause = () => {
+        window.clearInterval(timer);
+        timer = undefined;
+      };
       const sync = () => {
         pause();
-        if (!hovering && !focused) {
+        if (inView && pageVisible && !reducedMotion && !hovering && !focused) {
           timer = window.setInterval(() => setActive((index) => (index + 1) % testimonials.length), 5000);
         }
       };
+      const observer = hasIntersectionObserver
+        ? new IntersectionObserver((entries) => {
+            const nextInView = Boolean(entries[entries.length - 1]?.isIntersecting);
+            if (nextInView === inView) return;
+            inView = nextInView;
+            sync();
+          })
+        : null;
+      observer?.observe(section);
+      const handleVisibilityChange = () => {
+        pageVisible = !document.hidden;
+        sync();
+      };
+      const handleMotionChange = (event: MediaQueryListEvent) => {
+        reducedMotion = event.matches;
+        sync();
+      };
+      document.addEventListener("visibilitychange", handleVisibilityChange);
+      motionQuery?.addEventListener?.("change", handleMotionChange);
       $section.on("mouseenter.quickopsTestimonials", () => { hovering = true; sync(); });
       $section.on("mouseleave.quickopsTestimonials", () => { hovering = false; sync(); });
       $section.on("focusin.quickopsTestimonials", () => { focused = true; sync(); });
@@ -53,7 +83,13 @@ export function TestimonialsSection() {
         sync();
       });
       sync();
-      unbind = () => { pause(); $section.off(".quickopsTestimonials"); };
+      unbind = () => {
+        pause();
+        observer?.disconnect();
+        document.removeEventListener("visibilitychange", handleVisibilityChange);
+        motionQuery?.removeEventListener?.("change", handleMotionChange);
+        $section.off(".quickopsTestimonials");
+      };
     });
     return () => {
       disposed = true;
