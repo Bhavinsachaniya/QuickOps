@@ -44,11 +44,6 @@
   text-align: right;
 }
 
-.footerActions > .secondaryAction {
-  font-size: 14px;
-  text-decoration: none;
-}
-
 .footerActions p {
   font-size: 14px;
 }
@@ -85,7 +80,6 @@
   font-size: 22px;
 }
 
-.secondaryAction:hover,
 .footerInfo a:hover,
 .footerColumns a:hover,
 .legal a:hover {

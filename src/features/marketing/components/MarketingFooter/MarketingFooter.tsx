@@ -1,6 +1,8 @@
+import Link from "next/link";
 import { BehanceLogo, InstagramLogo, LinkedinLogo, WhatsappLogo, XLogo } from "@phosphor-icons/react/dist/ssr";
 import { ButtonLink } from "@/components/atoms/Button";
 import { BrandLogo } from "@/components/atoms/BrandLogo";
+import { CalendlyBookingTrigger } from "@/features/marketing/components/CalendlyModal";
 import styles from "./MarketingFooter.module.css";
 
 const footerColumns = [
@@ -28,12 +30,12 @@ const socialLinks = [
 ] as const;
 
 function resolveCompanyHref(link: string) {
-  if (link === "FAQs") return "#faq";
-  if (link === "How we work") return "#process";
-  if (link === "Contact us") return "#contact";
-  if (link === "About QuickOps") return "#about";
-  if (link === "Our projects") return "#work";
-  return "#services";
+  if (link === "FAQs") return "/#faq";
+  if (link === "How we work") return "/#process";
+  if (link === "Contact us") return "/contact?source=footer-nav";
+  if (link === "About QuickOps") return "/#about";
+  if (link === "Our projects") return "/#work";
+  return "/#services";
 }
 
 export function MarketingFooter() {
@@ -49,24 +51,21 @@ export function MarketingFooter() {
             </p>
           </div>
           <div className={styles.footerActions}>
-            <ButtonLink href="mailto:hello@quickops.in" size="xl">
+            <ButtonLink href="/contact?source=footer" size="xl">
               Get in touch
             </ButtonLink>
-            <a
-              className={styles.secondaryAction}
-              href="https://calendly.com/malaydelwadiya3031/consulting-service"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Schedule a meeting
-            </a>
+            <CalendlyBookingTrigger
+              label="Schedule a meeting"
+              variant="secondary"
+              size="md"
+            />
           </div>
         </div>
         <div className={styles.footerInfo}>
           <div>
-            <a href="#top" className={styles.logo} aria-label="QuickOps Home">
+            <Link href="/" className={styles.logo} aria-label="QuickOps Home">
               <BrandLogo width={192} />
-            </a>
+            </Link>
             <p>Tech. Speed. Excellence.</p>
             <p>Technology consulting and digital engineering for ambitious businesses.</p>
           </div>
@@ -100,9 +99,9 @@ export function MarketingFooter() {
             <div key={column.title}>
               <h3>{column.title}</h3>
               {column.links.map((link) => (
-                <a key={link} href={resolveCompanyHref(link)}>
+                <Link key={link} href={resolveCompanyHref(link)}>
                   {link}
-                </a>
+                </Link>
               ))}
             </div>
           ))}

@@ -1,14 +1,42 @@
 .formField {
   display: grid;
-  gap: 8px;
+  gap: var(--space-2, 8px);
 }
 
-.formField label {
+.label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-family: var(--font-sans);
   font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-text-primary, #141414);
+}
+
+.required {
+  color: var(--color-action-accent, #0002d0);
   font-weight: 700;
 }
 
-.formField small {
-  color: var(--muted, #788397);
+.optional {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--color-text-muted, #666666);
 }
+
+.hint {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--color-text-muted, #666666);
+}
+
+.error {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: #b91c1c;
+}
+
 
