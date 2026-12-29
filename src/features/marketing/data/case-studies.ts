@@ -18,6 +18,8 @@ export interface CaseStudy {
   tags: readonly string[];
   image: string;
   imageDescription: string;
+  width: number;
+  height: number;
   tone: CaseStudyTone;
 }
 
@@ -48,8 +50,10 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
       "120+ daily operators",
     ],
     tags: ["Product design", "Engineering", "Data tables"],
-    image: "/projects/operations-dashboard.png",
+    image: "/projects/operations-dashboard.webp",
     imageDescription: "Operations analytics dashboard displayed on a tablet",
+    width: 1006,
+    height: 660,
     tone: "blue",
   },
   {
@@ -71,8 +75,10 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
       "3x saved-home return visits",
     ],
     tags: ["Real estate", "Web application"],
-    image: "/projects/real-estate-platform.png",
+    image: "/projects/real-estate-platform.webp",
     imageDescription: "Saved homes platform displayed on a laptop",
+    width: 1004,
+    height: 660,
     tone: "peach",
   },
   {
@@ -94,8 +100,10 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
       "Zero critical compliance findings",
     ],
     tags: ["Finance", "Dashboard", "Data visualisation"],
-    image: "/projects/loan-management-dashboard.png",
+    image: "/projects/loan-management-dashboard.webp",
     imageDescription: "Loan management dashboard displayed on a desktop monitor",
+    width: 1006,
+    height: 660,
     tone: "cyan",
   },
   {
@@ -117,8 +125,10 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
       "40% fewer advisor support escalations",
     ],
     tags: ["Fintech", "Product design", "Web application"],
-    image: "/projects/mortgage-financing.png",
+    image: "/projects/mortgage-financing.webp",
     imageDescription: "Mortgage financing options displayed on a monitor",
+    width: 1004,
+    height: 660,
     tone: "lavender",
   },
 ] as const;
