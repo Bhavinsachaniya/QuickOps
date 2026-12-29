@@ -1,7 +1,29 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import styles from "./TestimonialsSection.module.css";
+
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+
+function subscribeReducedMotion(onStoreChange: () => void) {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+    return () => {};
+  }
+  const mediaQuery = window.matchMedia(REDUCED_MOTION_QUERY);
+  mediaQuery.addEventListener("change", onStoreChange);
+  return () => mediaQuery.removeEventListener("change", onStoreChange);
+}
+
+function getReducedMotionSnapshot() {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+    return false;
+  }
+  return window.matchMedia(REDUCED_MOTION_QUERY).matches;
+}
+
+function getReducedMotionServerSnapshot() {
+  return false;
+}
 
 type Testimonial = { name: string; quote: string; author: string; role: string };
 
@@ -25,42 +47,101 @@ function PartnerMark({ name }: { name: string }) {
 
 export function TestimonialsSection() {
   const [active, setActive] = useState(3);
-  const sectionRef = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-    let disposed = false;
-    let timer: number | undefined;
-    let unbind = () => {};
+  const [pauseOverride, setPauseOverride] = useState<boolean | null>(null);
+  const [isHovered, setIsHovered] = useState(false);
+  const [isFocused, setIsFocused] = useState(false);
+  const prefersReducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotionSnapshot,
+    getReducedMotionServerSnapshot,
+  );
 
-    import("jquery").then(({ default: $ }) => {
-      if (disposed) return;
-      const $section = $(section);
-      let hovering = false;
-      let focused = false;
-      const pause = () => window.clearInterval(timer);
-      const sync = () => {
-        pause();
-        if (!hovering && !focused) {
-          timer = window.setInterval(() => setActive((index) => (index + 1) % testimonials.length), 5000);
-        }
-      };
-      $section.on("mouseenter.quickopsTestimonials", () => { hovering = true; sync(); });
-      $section.on("mouseleave.quickopsTestimonials", () => { hovering = false; sync(); });
-      $section.on("focusin.quickopsTestimonials", () => { focused = true; sync(); });
-      $section.on("focusout.quickopsTestimonials", (event) => {
-        focused = event.relatedTarget instanceof Node && section.contains(event.relatedTarget);
-        sync();
-      });
-      sync();
-      unbind = () => { pause(); $section.off(".quickopsTestimonials"); };
-    });
-    return () => {
-      disposed = true;
-      unbind();
-    };
-  }, []);
+  const isPaused = pauseOverride ?? prefersReducedMotion;
+  const isAutoRotating = !isPaused && !isHovered && !isFocused;
+
+  useEffect(() => {
+    if (!isAutoRotating) return;
+    const timer = window.setInterval(() => {
+      setActive((index) => (index + 1) % testimonials.length);
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, [isAutoRotating]);
+
   const current = testimonials[active];
-  const choices = (start: number, end: number) => <div className={styles.choices}>{testimonials.slice(start, end).map((item, offset) => <button type="button" key={item.name} aria-label={`View testimonial from ${item.name}`} aria-pressed={active === start + offset} onClick={() => setActive(start + offset)}><PartnerMark name={item.name} /></button>)}</div>;
-  return <section ref={sectionRef} id="testimonials" className={styles.section} aria-label="Client testimonials"><div className={styles.container}><div className={styles.grid}>{choices(0, 3)}<div className={styles.quoteArea} aria-live="polite"><div key={active} className={styles.quoteInner}><blockquote>“{current.quote}”</blockquote><div className={styles.author}><span className={styles.initials} aria-hidden="true">{current.author.split(" ").map((part) => part[0]).join("")}</span><strong>{current.author}</strong><span>{current.role}</span></div></div></div>{choices(3, 6)}</div></div></section>;
+  const choices = (start: number, end: number) => (
+    <div className={styles.choices}>
+      {testimonials.slice(start, end).map((item, offset) => (
+        <button
+          type="button"
+          key={item.name}
+          aria-label={`View testimonial from ${item.name}`}
+          aria-pressed={active === start + offset}
+          onClick={() => setActive(start + offset)}
+        >
+          <PartnerMark name={item.name} />
+        </button>
+      ))}
+    </div>
+  );
+
+  return (
+    <section
+      id="testimonials"
+      className={styles.section}
+      aria-label="Client testimonials"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      onFocus={() => setIsFocused(true)}
+      onBlur={(event) => {
+        setIsFocused(
+          event.relatedTarget instanceof Node &&
+            event.currentTarget.contains(event.relatedTarget),
+        );
+      }}
+    >
+      <div className={styles.container}>
+        <div className={styles.controls}>
+          <button
+            type="button"
+            className={styles.pauseButton}
+            onClick={() => setPauseOverride(!isPaused)}
+          >
+            {isPaused ? (
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+                <path d="M2.5 1.75 10.25 6 2.5 10.25V1.75Z" />
+              </svg>
+            ) : (
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+                <rect x="2.25" y="1.75" width="2.5" height="8.5" rx="0.5" />
+                <rect x="7.25" y="1.75" width="2.5" height="8.5" rx="0.5" />
+              </svg>
+            )}
+            <span>{isPaused ? "Play testimonials" : "Pause testimonials"}</span>
+          </button>
+        </div>
+        <div className={styles.grid}>
+          {choices(0, 3)}
+          <div
+            className={styles.quoteArea}
+            tabIndex={0}
+            role="region"
+            aria-label="Selected testimonial"
+            aria-live={isAutoRotating ? "off" : "polite"}
+          >
+            <div key={active} className={styles.quoteInner}>
+              <blockquote>“{current.quote}”</blockquote>
+              <div className={styles.author}>
+                <span className={styles.initials} aria-hidden="true">
+                  {current.author.split(" ").map((part) => part[0]).join("")}
+                </span>
+                <strong>{current.author}</strong>
+                <span>{current.role}</span>
+              </div>
+            </div>
+          </div>
+          {choices(3, 6)}
+        </div>
+      </div>
+    </section>
+  );
 }
