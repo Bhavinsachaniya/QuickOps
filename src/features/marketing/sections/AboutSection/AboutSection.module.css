@@ -4,3 +4,78 @@
 @media(max-width:1023px) and (min-width:768px){.card:nth-child(3n){border-right:1px solid #e5e5e5}.card:nth-child(2n){border-right:0}}
 @media(max-width:767px){.grid{margin-inline:-32px}.card{border-right:0}}
 
+.credentialsStrip {
+  margin-top: 24px;
+  padding: 14px 20px;
+  border: 1px solid var(--color-border-default, #e5e5e5);
+  background: var(--color-surface-muted, #f7f7f7);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.credentialsLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-primary, #141414);
+  white-space: nowrap;
+}
+
+.credentialsLabel svg {
+  color: var(--color-brand-primary, #0002d0);
+  flex: none;
+}
+
+.credentialsList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 0;
+}
+
+.credentialsItem {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-secondary, #555555);
+  display: inline-flex;
+  align-items: center;
+}
+
+.credentialsItem:not(:last-child)::after {
+  content: "·";
+  margin: 0 10px;
+  color: var(--color-neutral-400, #d3d3d3);
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .credentialsStrip {
+    padding: 14px 16px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .credentialsList {
+    gap: 6px 8px;
+  }
+
+  .credentialsItem {
+    padding: 4px 10px;
+    background: var(--color-white, #ffffff);
+    border: 1px solid var(--color-border-default, #e5e5e5);
+    font-size: 12px;
+  }
+
+  .credentialsItem:not(:last-child)::after {
+    content: none;
+  }
+}
+
