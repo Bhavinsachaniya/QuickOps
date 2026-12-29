@@ -26,4 +26,4 @@ Shared Foundations (src/styles/)
 ## Server and Client Boundaries
 
 - App Router layouts and pages are Server Components by default.
-- `"use client"` is scoped only to interactive leaf components (`Button`, `MarketingFooter`, `TestimonialsSection`, `FaqSection`).
+- `"use client"` is scoped only to interactive leaf components (`MarketingFooter`, `TestimonialsSection`, `FaqSection`).
