@@ -1,0 +1,172 @@
+.section {
+  background: var(--color-surface-page, #fff);
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  width: min(var(--page-width, 1280px), 100%);
+  margin: 0 auto;
+  border-left: 1px solid var(--color-border-subtle, #ececec);
+  border-right: 1px solid var(--color-border-subtle, #ececec);
+  padding: 96px 32px;
+  text-align: center;
+}
+
+.container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: repeating-linear-gradient(90deg, #f0f0f0 0 1px, transparent 1px 9px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 82%);
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 82%);
+}
+
+.eyebrow {
+  font-size: 14px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-action-accent, #0002d0);
+  margin: 0;
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 5.4vw, 60px);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+  color: var(--color-text-primary, #141414);
+  margin: 18px auto 20px;
+  max-width: 760px;
+}
+
+.copy {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--color-text-secondary, #555);
+  max-width: 580px;
+  margin: 0 auto;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.recoveryBlock {
+  margin-top: 64px;
+  padding-top: 40px;
+  border-top: 1px solid var(--color-border-default, #e5e5e5);
+  text-align: left;
+}
+
+.recoveryHeading {
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary, #555);
+  margin: 0 0 20px;
+}
+
+.recoveryGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.recoveryCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 20px;
+  background: var(--color-surface-page, #fff);
+  border: 1px solid var(--color-border-default, #e5e5e5);
+  transition:
+    border-color var(--duration-fast, 160ms) var(--ease-standard, ease),
+    background-color var(--duration-fast, 160ms) var(--ease-standard, ease);
+}
+
+.recoveryCard:hover,
+.recoveryCard:focus-visible {
+  border-color: var(--color-action-accent, #0002d0);
+  background: var(--color-brand-tint, #f4f4ff);
+}
+
+.recoveryTitle {
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 1.3;
+  font-weight: 600;
+  color: var(--color-text-primary, #141414);
+}
+
+.recoveryCard:hover .recoveryTitle,
+.recoveryCard:focus-visible .recoveryTitle {
+  color: var(--color-action-accent, #0002d0);
+}
+
+.recoveryDescription {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-text-secondary, #555);
+  margin: 0;
+}
+
+@media (max-width: 1024px) {
+  .recoveryGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .container {
+    padding: 64px 20px;
+  }
+
+  .recoveryBlock {
+    margin-top: 48px;
+    padding-top: 32px;
+  }
+}
+
+@media (max-width: 600px) {
+  .eyebrow {
+    font-size: 11px;
+    line-height: 16px;
+    letter-spacing: 0.06em;
+  }
+
+  .heading {
+    font-size: 28px;
+    line-height: 1.14;
+    letter-spacing: -0.03em;
+    margin: 14px auto 16px;
+  }
+
+  .copy {
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .recoveryGrid {
+    grid-template-columns: 1fr;
+  }
+}
