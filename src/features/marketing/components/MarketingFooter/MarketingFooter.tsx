@@ -1,6 +1,4 @@
-"use client";
-
-import { BehanceLogo, InstagramLogo, LinkedinLogo, WhatsappLogo, XLogo } from "@phosphor-icons/react";
+import { BehanceLogo, InstagramLogo, LinkedinLogo, WhatsappLogo, XLogo } from "@phosphor-icons/react/dist/ssr";
 import { ButtonLink } from "@/components/atoms/Button";
 import { BrandLogo } from "@/components/atoms/BrandLogo";
 import styles from "./MarketingFooter.module.css";
@@ -55,7 +53,7 @@ export function MarketingFooter() {
               Email us
             </ButtonLink>
             <a
-              className={styles.scheduleLink}
+              className={styles.secondaryAction}
               href="https://calendly.com/malaydelwadiya3031/consulting-service"
               target="_blank"
               rel="noopener noreferrer"

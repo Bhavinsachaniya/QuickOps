@@ -44,7 +44,7 @@
   text-align: right;
 }
 
-.scheduleLink {
+.footerActions > .secondaryAction {
   font-size: 14px;
   text-decoration: none;
 }
@@ -85,7 +85,7 @@
   font-size: 22px;
 }
 
-.scheduleLink:hover,
+.secondaryAction:hover,
 .footerInfo a:hover,
 .footerColumns a:hover,
 .legal a:hover {
