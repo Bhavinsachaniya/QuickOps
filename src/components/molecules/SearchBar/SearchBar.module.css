@@ -14,14 +14,28 @@
   border-color: var(--purple, #6955d9);
 }
 
+.searchBar:has(:focus-visible) {
+  outline: 2px solid var(--color-focus-ring, #2455e6);
+  outline-offset: 2px;
+}
+
+@supports not selector(:has(*)) {
+  .searchBar:focus-within {
+    outline: 2px solid var(--color-focus-ring, #2455e6);
+    outline-offset: 2px;
+  }
+}
+
 .inputOverride {
   border: 0;
   box-shadow: none;
   padding-left: 0;
 }
 
-.inputOverride:focus {
+.searchBar .inputOverride:focus,
+.searchBar .inputOverride:focus-visible {
   box-shadow: none;
+  outline: none;
 }
 
 @media (max-width: 680px) {

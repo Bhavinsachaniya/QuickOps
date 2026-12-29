@@ -22,13 +22,6 @@
   margin-top: 0;
 }
 
-.site a:focus-visible,
-.site button:focus-visible,
-.site summary:focus-visible {
-  outline: 2px solid var(--color-focus-ring, #2455e6);
-  outline-offset: 3px;
-}
-
 .site main > section:nth-of-type(n + 3) {
   background: #fff;
 }
