@@ -1,0 +1,1 @@
+export { ServiceDetailView } from "./ServiceDetailView";

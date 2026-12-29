@@ -1,15 +1,15 @@
+import Link from "next/link";
 import { BehanceLogo, InstagramLogo, LinkedinLogo, WhatsappLogo, XLogo } from "@phosphor-icons/react/dist/ssr";
 import { ButtonLink } from "@/components/atoms/Button";
 import { BrandLogo } from "@/components/atoms/BrandLogo";
+import {
+  FOOTER_COMPANY_LINKS,
+  FOOTER_SERVICE_COLUMNS,
+  QUICKOPS_EMAIL,
+  QUICKOPS_SCHEDULING_URL,
+  getServiceHref,
+} from "@/features/marketing/data/serviceCatalog";
 import styles from "./MarketingFooter.module.css";
-
-const footerColumns = [
-  { title: "Software Engineering", links: ["Custom software", "Web & mobile applications", "E-commerce development", "Product modernisation"] },
-  { title: "AI & Automation", links: ["AI solutions", "Process automation", "API integrations"] },
-  { title: "Cloud & Infrastructure", links: ["Cloud & DevOps", "System integrations", "Support & maintenance"] },
-  { title: "Industries", links: ["E-commerce", "Hospitality", "Jewellery", "Furniture", "Real estate"] },
-  { title: "Company", links: ["About QuickOps", "Our projects", "How we work", "FAQs", "Contact us"] },
-] as const;
 
 function SocialIcon({ name }: { name: "linkedin" | "whatsapp" | "instagram" | "x" | "behance" }) {
   if (name === "linkedin") return <LinkedinLogo size={24} aria-hidden="true" />;
@@ -27,15 +27,6 @@ const socialLinks = [
   { name: "behance", label: "Behance", href: "https://www.behance.net/quickops" },
 ] as const;
 
-function resolveCompanyHref(link: string) {
-  if (link === "FAQs") return "#faq";
-  if (link === "How we work") return "#process";
-  if (link === "Contact us") return "#contact";
-  if (link === "About QuickOps") return "#about";
-  if (link === "Our projects") return "#work";
-  return "#services";
-}
-
 export function MarketingFooter() {
   return (
     <footer id="contact" className={styles.footer}>
@@ -49,12 +40,12 @@ export function MarketingFooter() {
             </p>
           </div>
           <div className={styles.footerActions}>
-            <ButtonLink href="mailto:hello@quickops.in" size="xl">
+            <ButtonLink href={`mailto:${QUICKOPS_EMAIL}`} size="xl">
               Get in touch
             </ButtonLink>
             <a
               className={styles.secondaryAction}
-              href="https://calendly.com/malaydelwadiya3031/consulting-service"
+              href={QUICKOPS_SCHEDULING_URL}
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -64,15 +55,15 @@ export function MarketingFooter() {
         </div>
         <div className={styles.footerInfo}>
           <div>
-            <a href="#top" className={styles.logo} aria-label="QuickOps Home">
+            <Link href="/" className={styles.logo} aria-label="QuickOps Home">
               <BrandLogo width={192} />
-            </a>
+            </Link>
             <p>Tech. Speed. Excellence.</p>
             <p>Technology consulting and digital engineering for ambitious businesses.</p>
           </div>
           <div>
             <h3>Project inquiries</h3>
-            <a href="mailto:hello@quickops.in">hello@quickops.in</a>
+            <a href={`mailto:${QUICKOPS_EMAIL}`}>{QUICKOPS_EMAIL}</a>
             <a href="mailto:info@quickops.in">info@quickops.in</a>
             <a href="tel:+917622055040">+91 76220 55040</a>
             <span>Gandhinagar, Gujarat, India</span>
@@ -96,16 +87,30 @@ export function MarketingFooter() {
           </div>
         </div>
         <nav className={styles.footerColumns} aria-label="Footer navigation">
-          {footerColumns.map((column) => (
+          {FOOTER_SERVICE_COLUMNS.map((column) => (
             <div key={column.title}>
               <h3>{column.title}</h3>
-              {column.links.map((link) => (
-                <a key={link} href={resolveCompanyHref(link)}>
-                  {link}
-                </a>
+              {column.links.map((item) => (
+                <Link key={item.slug} href={getServiceHref(item.slug)}>
+                  {item.label}
+                </Link>
               ))}
             </div>
           ))}
+          <div>
+            <h3>Company</h3>
+            {FOOTER_COMPANY_LINKS.map((item) =>
+              item.href.startsWith("#") ? (
+                <a key={item.label} href={item.href}>
+                  {item.label}
+                </a>
+              ) : (
+                <Link key={item.label} href={item.href}>
+                  {item.label}
+                </Link>
+              ),
+            )}
+          </div>
         </nav>
         <div className={styles.legal}>
           <span>© 2026 QuickOps. All rights reserved.</span>
