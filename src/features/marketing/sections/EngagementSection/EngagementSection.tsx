@@ -5,6 +5,7 @@ import styles from "./EngagementSection.module.css";
 
 const models = [
   {
+    slug: "project-based",
     title: "Project-based",
     description:
       "For businesses with a defined product or development requirement.",
@@ -19,6 +20,7 @@ const models = [
     tone: "cyan",
   },
   {
+    slug: "dedicated-team",
     title: "Dedicated team",
     description:
       "For businesses requiring ongoing design or engineering capabilities.",
@@ -33,6 +35,7 @@ const models = [
     tone: "lavender",
   },
   {
+    slug: "technology-partnership",
     title: "Technology partnership",
     description:
       "For businesses looking for continued product development and technical support.",
@@ -100,7 +103,7 @@ export function EngagementSection() {
                 </ul>
               </div>
               <ButtonLink
-                href="#contact"
+                href={`/contact?model=${model.slug}`}
                 size="xl"
                 variant={model.variant}
                 className={styles.cta}
