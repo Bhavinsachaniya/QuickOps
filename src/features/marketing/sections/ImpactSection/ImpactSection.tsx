@@ -15,6 +15,7 @@ export function ImpactSection() {
   useEffect(() => {
     const grid = gridRef.current;
     if (!grid) return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
     let disposed = false;
     let observer: IntersectionObserver | undefined;
     const counters = [...grid.querySelectorAll<HTMLElement>("[data-count]")].map((element) => ({
@@ -51,5 +52,38 @@ export function ImpactSection() {
     return () => { disposed = true; observer?.disconnect(); stopAnimations(); };
   }, []);
 
-  return <section className={styles.section} aria-labelledby="impact-heading"><div className={styles.container}><header className={styles.header}><h2 id="impact-heading">Global reach. Measurable impact.</h2><p>We build lasting partnerships by delivering dependable technology solutions that support businesses across industries and borders.</p></header><div ref={gridRef} className={styles.grid}>{metrics.map((metric) => <div className={styles.cell} key={metric.count}><strong className={styles.value} data-count={metric.count} data-suffix={metric.suffix} aria-label={`${metric.count}${metric.suffix}`}>0{metric.suffix}</strong><span className={styles.bar} aria-hidden="true" /><p className={styles.description}>{metric.description}</p></div>)}</div></div></section>;
+  return (
+    <section className={styles.section} aria-labelledby="impact-heading">
+      <div className={styles.container}>
+        <header className={styles.header}>
+          <h2 id="impact-heading">Global reach. Measurable impact.</h2>
+          <p>
+            We build lasting partnerships by delivering dependable technology
+            solutions that support businesses across industries and borders.
+          </p>
+        </header>
+        <div ref={gridRef} className={styles.grid}>
+          {metrics.map((metric) => {
+            const finalValue = `${metric.count}${metric.suffix}`;
+            return (
+              <div className={styles.cell} key={metric.count}>
+                <strong className={styles.value}>
+                  <span className="sr-only">{finalValue}</span>
+                  <span
+                    aria-hidden="true"
+                    data-count={metric.count}
+                    data-suffix={metric.suffix}
+                  >
+                    {finalValue}
+                  </span>
+                </strong>
+                <span className={styles.bar} aria-hidden="true" />
+                <p className={styles.description}>{metric.description}</p>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
 }
