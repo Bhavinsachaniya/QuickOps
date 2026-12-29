@@ -1,6 +1,9 @@
 import Image from "next/image";
-import { Check } from "@phosphor-icons/react/dist/ssr";
+import { Badge } from "@/components/atoms/Badge";
 import { ButtonLink } from "@/components/atoms/Button";
+import { Icon } from "@/components/atoms/Icon";
+import { Typography } from "@/components/atoms/Typography";
+import { Container } from "@/components/layout/Container";
 import styles from "./EngagementSection.module.css";
 
 const models = [
@@ -48,10 +51,6 @@ const models = [
   },
 ] as const;
 
-function CheckIcon() {
-  return <Check size={16} aria-hidden="true" />;
-}
-
 function CardCorners() {
   return (
     <>
@@ -70,30 +69,36 @@ export function EngagementSection() {
       className={styles.section}
       aria-labelledby="engagement-heading"
     >
-      <div className={styles.container}>
+      <Container fullBleedChildren className={styles.inner}>
         <header className={styles.header}>
-          <h2 id="engagement-heading">Flexible ways to work together.</h2>
-          <p>
+          <Typography as="h2" id="engagement-heading" variant="display">
+            Flexible ways to work together.
+          </Typography>
+          <Typography as="p" variant="body" tone="secondary" className={styles.lead}>
             Choose an engagement model based on your project&apos;s complexity,
             objectives and ongoing requirements.
-          </p>
+          </Typography>
         </header>
-        <div className={styles.cards}>
+        <div className={styles.cards} data-full-bleed="true">
           {models.map((model) => (
             <article className={styles.card} key={model.title}>
               <CardCorners />
               <div className={styles.cardBody}>
                 <div className={styles.cardHeader}>
-                  <span className={`${styles.badge} ${styles[model.tone]}`}>
+                  <Badge tone={model.tone} className={styles.badge}>
                     Custom proposal
-                  </span>
-                  <h3>{model.title}</h3>
-                  <p>{model.description}</p>
+                  </Badge>
+                  <Typography as="h3" variant="cardSm">
+                    {model.title}
+                  </Typography>
+                  <Typography as="p" variant="bodySm" tone="secondary" className={styles.cardCopy}>
+                    {model.description}
+                  </Typography>
                 </div>
                 <ul className={styles.features}>
                   {model.features.map((feature) => (
                     <li key={feature}>
-                      <CheckIcon />
+                      <Icon name="check" size={16} />
                       <span>{feature}</span>
                     </li>
                   ))}
@@ -110,7 +115,7 @@ export function EngagementSection() {
             </article>
           ))}
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

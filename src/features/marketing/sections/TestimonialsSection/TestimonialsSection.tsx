@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Container } from "@/components/layout/Container";
 import styles from "./TestimonialsSection.module.css";
 
 type Testimonial = { name: string; quote: string; author: string; role: string };
@@ -62,5 +63,34 @@ export function TestimonialsSection() {
   }, []);
   const current = testimonials[active];
   const choices = (start: number, end: number) => <div className={styles.choices}>{testimonials.slice(start, end).map((item, offset) => <button type="button" key={item.name} aria-label={`View testimonial from ${item.name}`} aria-pressed={active === start + offset} onClick={() => setActive(start + offset)}><PartnerMark name={item.name} /></button>)}</div>;
-  return <section ref={sectionRef} id="testimonials" className={styles.section} aria-label="Client testimonials"><div className={styles.container}><div className={styles.grid}>{choices(0, 3)}<div className={styles.quoteArea} aria-live="polite"><div key={active} className={styles.quoteInner}><blockquote>“{current.quote}”</blockquote><div className={styles.author}><span className={styles.initials} aria-hidden="true">{current.author.split(" ").map((part) => part[0]).join("")}</span><strong>{current.author}</strong><span>{current.role}</span></div></div></div>{choices(3, 6)}</div></div></section>;
+  return (
+    <section
+      ref={sectionRef}
+      id="testimonials"
+      className={styles.section}
+      aria-label="Client testimonials"
+    >
+      <Container gutter="none">
+        <div className={styles.grid}>
+          {choices(0, 3)}
+          <div className={styles.quoteArea} aria-live="polite">
+            <div key={active} className={styles.quoteInner}>
+              <blockquote>“{current.quote}”</blockquote>
+              <div className={styles.author}>
+                <span className={styles.initials} aria-hidden="true">
+                  {current.author
+                    .split(" ")
+                    .map((part) => part[0])
+                    .join("")}
+                </span>
+                <strong>{current.author}</strong>
+                <span>{current.role}</span>
+              </div>
+            </div>
+          </div>
+          {choices(3, 6)}
+        </div>
+      </Container>
+    </section>
+  );
 }

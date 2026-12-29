@@ -1,24 +1,81 @@
 .badge {
   display: inline-flex;
   align-items: center;
-  border-radius: 999px;
-  padding: 5px 10px;
+  padding: 0 8px;
+  border-radius: var(--radius-none, 0px);
   font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  background: var(--purple-light, #f0edff);
-  color: var(--purple, #6955d9);
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.tag {
+  padding: 4px 16px;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  flex: none;
+}
+
+.neutral {
+  background: var(--color-surface-muted, #f7f7f7);
+  color: var(--color-text-secondary, #555555);
+  border: 1px solid var(--color-border-default, #e5e5e5);
+}
+
+.cyan {
+  background: var(--color-tone-cyan-bg, #dff4fa);
+  color: var(--color-tone-cyan-fg, #065e80);
+  outline: 1px solid var(--color-tone-cyan-border, #065e802e);
+  outline-offset: -1px;
+}
+
+.lavender {
+  background: var(--color-tone-lavender-bg, #eae4ff);
+  color: var(--color-tone-lavender-fg, #5638b0);
+  outline: 1px solid var(--color-tone-lavender-border, #5638b02e);
+  outline-offset: -1px;
+}
+
+.blue {
+  background: var(--color-tone-blue-bg, #e5e7ff);
+  color: var(--color-tone-blue-fg, #0002d0);
+  outline: 1px solid var(--color-tone-blue-border, #0002d029);
+  outline-offset: -1px;
+}
+
+.peach {
+  background: var(--color-tone-peach-bg, #ffe8df);
+  color: var(--color-tone-peach-fg, #9e3e1c);
+  outline: 1px solid var(--color-tone-peach-border, #9e3e1c2e);
+  outline-offset: -1px;
+}
+
+.mint {
+  background: var(--color-tone-mint-bg, #dcf6e7);
+  color: var(--color-tone-mint-fg, #0f663b);
+  outline: 1px solid var(--color-tone-mint-border, #0f663b2e);
+  outline-offset: -1px;
+}
+
+.amber {
+  background: var(--color-tone-amber-bg, #fff0cf);
+  color: var(--color-tone-amber-fg, #855304);
+  outline: 1px solid var(--color-tone-amber-border, #8553042e);
+  outline-offset: -1px;
 }
 
 .success {
   background: var(--color-success-bg, #e8f8ee);
   color: var(--color-success-fg, #268454);
-  letter-spacing: 0;
 }
 
 .warning {
   background: var(--color-warning-bg, #fff1e7);
   color: var(--color-warning-fg, #b66b32);
-  letter-spacing: 0;
 }
 

@@ -1,21 +1,67 @@
-import { Code, Layout, MagnifyingGlass, TrendUp } from "@phosphor-icons/react/dist/ssr";
+import { Badge } from "@/components/atoms/Badge";
+import { Icon } from "@/components/atoms/Icon";
+import { Typography } from "@/components/atoms/Typography";
+import { Container } from "@/components/layout/Container";
 import styles from "./ProcessSection.module.css";
 
 const stages = [
-  { title: "Discover", description: "Understand business requirements and define priorities.", tone: "peach" },
-  { title: "Design", description: "Establish the product experience and technical direction.", tone: "cyan" },
-  { title: "Build", description: "Develop, test and prepare the solution for release.", tone: "lavender" },
-  { title: "Evolve", description: "Support ongoing improvements based on actual needs.", tone: "mint" },
+  {
+    title: "Discover",
+    description: "Understand business requirements and define priorities.",
+    tone: "peach",
+    icon: "search",
+  },
+  {
+    title: "Design",
+    description: "Establish the product experience and technical direction.",
+    tone: "cyan",
+    icon: "layout",
+  },
+  {
+    title: "Build",
+    description: "Develop, test and prepare the solution for release.",
+    tone: "lavender",
+    icon: "code",
+  },
+  {
+    title: "Evolve",
+    description: "Support ongoing improvements based on actual needs.",
+    tone: "mint",
+    icon: "trendUp",
+  },
 ] as const;
 
-function StageIcon({ index }: { index: number }) {
-  const shared = { size: 24, "aria-hidden": true as const };
-  if (index === 0) return <MagnifyingGlass {...shared} />;
-  if (index === 1) return <Layout {...shared} />;
-  if (index === 2) return <Code {...shared} />;
-  return <TrendUp {...shared} />;
-}
-
 export function ProcessSection() {
-  return <section id="process" className={styles.section} aria-labelledby="process-heading"><div className={styles.container}><header className={styles.header}><h2 id="process-heading">Clarity from the first conversation.</h2><p>A straightforward approach that connects your business objectives with the right design and engineering decisions.</p></header><div className={styles.stages}>{stages.map((stage, index) => <div className={styles.stage} key={stage.title}><div className={`${styles.icon} ${styles[stage.tone]}`}><StageIcon index={index} /></div><div><h3>{stage.title}</h3><p>{stage.description}</p></div></div>)}</div></div></section>;
+  return (
+    <section id="process" className={styles.section} aria-labelledby="process-heading">
+      <Container className={styles.inner}>
+        <header className={styles.header}>
+          <Typography as="h2" id="process-heading" variant="display">
+            Clarity from the first conversation.
+          </Typography>
+          <Typography as="p" variant="body" tone="secondary" className={styles.lead}>
+            A straightforward approach that connects your business objectives with the right design
+            and engineering decisions.
+          </Typography>
+        </header>
+        <div className={styles.stages}>
+          {stages.map((stage) => (
+            <div className={styles.stage} key={stage.title}>
+              <Badge variant="icon" tone={stage.tone} className={styles.icon}>
+                <Icon name={stage.icon} size={24} />
+              </Badge>
+              <div>
+                <Typography as="h3" variant="cardSm" className={styles.stageTitle}>
+                  {stage.title}
+                </Typography>
+                <Typography as="p" variant="bodySm" tone="secondary">
+                  {stage.description}
+                </Typography>
+              </div>
+            </div>
+          ))}
+        </div>
+      </Container>
+    </section>
+  );
 }

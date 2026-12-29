@@ -2,16 +2,6 @@
   background: repeating-linear-gradient(111.8deg, transparent 0 3px, #ececec 3px 4px), #fff;
 }
 
-.container {
-  width: min(var(--page-width, 1280px), 100%);
-  margin: 0 auto;
-  border-left: 1px solid #ececec;
-  border-right: 1px solid #ececec;
-  padding-left: 32px;
-  padding-right: 32px;
-  background: #fff;
-}
-
 .footerCta {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -19,20 +9,19 @@
   row-gap: 30px;
   align-items: center;
   border-bottom: 1px solid var(--border, #e5e5e5);
-  margin-inline: -32px;
   padding: 65px 32px;
 }
 
-.footerCta h2 {
+.ctaHeading {
   font-size: clamp(32px, 4vw, 48px);
   letter-spacing: -0.04em;
   margin-bottom: 15px;
 }
 
-.footerCta p {
-  color: var(--soft, #555);
+.ctaCopy {
   line-height: 1.6;
   max-width: 550px;
+  margin-bottom: 16px;
 }
 
 .footerActions {
@@ -158,13 +147,7 @@
     background: #fff;
   }
 
-  .container {
-    padding-left: 20px;
-    padding-right: 20px;
-  }
-
   .footerCta {
-    margin-inline: -20px;
     padding-inline: 20px;
   }
 

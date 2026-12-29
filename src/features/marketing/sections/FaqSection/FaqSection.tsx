@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { Typography } from "@/components/atoms/Typography";
+import { Container } from "@/components/layout/Container";
 import styles from "./FaqSection.module.css";
 
 const faqs = [
@@ -57,9 +59,11 @@ export function FaqSection() {
 
   return (
     <section id="faq" className={styles.section} aria-labelledby="faq-heading">
-      <div className={styles.container}>
+      <Container className={styles.inner}>
         <div ref={faqRef} className={styles.faq}>
-          <h2 id="faq-heading">Frequently asked questions</h2>
+          <Typography as="h2" id="faq-heading" variant="sectionMd" className={styles.heading}>
+            Frequently asked questions
+          </Typography>
           {faqs.map(([question, answer], index) => (
             <details key={question} open={index === 0}>
               <summary>
@@ -70,7 +74,7 @@ export function FaqSection() {
             </details>
           ))}
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

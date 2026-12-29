@@ -1,6 +1,9 @@
 import { Fragment } from "react";
+import { Badge } from "@/components/atoms/Badge";
 import { ButtonLink } from "@/components/atoms/Button";
 import { SectionDivider } from "@/components/atoms/SectionDivider";
+import { Typography } from "@/components/atoms/Typography";
+import { Container } from "@/components/layout/Container";
 import styles from "./WorkSection.module.css";
 
 const projects = [
@@ -39,5 +42,56 @@ const projects = [
 ] as const;
 
 export function WorkSection() {
-  return <section id="work" className={styles.section} aria-labelledby="work-heading"><div className={styles.container}><div className={styles.header}><h2 id="work-heading">Digital products built around real business needs.</h2><ButtonLink href="#contact" variant="secondary">Get in touch</ButtonLink></div><div className={styles.list}>{projects.map((project, index) => <Fragment key={project.title}>{index > 0 && <SectionDivider />}<article className={styles.card}><div className={styles.content}><div><span className={styles.eyebrow}>Illustrative project concept</span><h3>{project.title}</h3><p>{project.description}</p></div><div className={styles.tags}>{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div></div><div className={`${styles.media} ${styles[project.tone]}`}><div className={styles.frame}><img className={styles.picture} src={project.image} alt={project.imageDescription} /></div></div></article></Fragment>)}</div></div></section>;
+  return (
+    <section id="work" className={styles.section} aria-labelledby="work-heading">
+      <Container fullBleedChildren className={styles.inner}>
+        <div className={styles.header}>
+          <Typography as="h2" id="work-heading" variant="sectionLg" className={styles.heading}>
+            Digital products built around real business needs.
+          </Typography>
+          <ButtonLink href="#contact" variant="secondary">
+            Get in touch
+          </ButtonLink>
+        </div>
+        <div className={styles.list} data-full-bleed="true">
+          {projects.map((project, index) => (
+            <Fragment key={project.title}>
+              {index > 0 && <SectionDivider />}
+              <article className={styles.card}>
+                <div className={styles.content}>
+                  <div>
+                    <Typography as="span" tone="muted" className={styles.eyebrow}>
+                      Illustrative project concept
+                    </Typography>
+                    <Typography as="h3" variant="cardLg" className={styles.cardTitle}>
+                      {project.title}
+                    </Typography>
+                    <Typography as="p" variant="body" tone="secondary">
+                      {project.description}
+                    </Typography>
+                  </div>
+                  <div className={styles.tags}>
+                    {project.tags.map((tag) => (
+                      <Badge key={tag} tone="neutral" variant="tag">
+                        {tag}
+                      </Badge>
+                    ))}
+                  </div>
+                </div>
+                <div className={`${styles.media} ${styles[project.tone]}`}>
+                  <div className={styles.frame}>
+                    <img
+                      className={styles.picture}
+                      src={project.image}
+                      alt={project.imageDescription}
+                    />
+                  </div>
+                </div>
+              </article>
+            </Fragment>
+          ))}
+        </div>
+      </Container>
+    </section>
+  );
 }

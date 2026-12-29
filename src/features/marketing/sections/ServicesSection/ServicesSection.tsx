@@ -1,3 +1,5 @@
+import { Typography } from "@/components/atoms/Typography";
+import { Container } from "@/components/layout/Container";
 import styles from "./ServicesSection.module.css";
 
 const services = [
@@ -23,5 +25,44 @@ function ServiceVisual({ art }: { art: (typeof services)[number]["art"] }) {
 }
 
 export function ServicesSection() {
-  return <section id="services" className={styles.section} aria-labelledby="services-heading"><div className={styles.container}><header className={styles.header}><h2 id="services-heading">One partner for every stage<br />of your digital journey.</h2><p>From product strategy and design to engineering and infrastructure, we help businesses build, improve and scale digital solutions.</p></header><div className={styles.grid}>{services.map((service) => <article className={styles.card} key={service.title}><div className={styles.content}><h3>{service.title}</h3><p>{service.description}</p></div><div className={`${styles.visual} ${styles[service.tone]}`} role="img" aria-label={`${service.title} illustration`}><div className={styles.art}><ServiceVisual art={service.art} /></div></div></article>)}</div></div></section>;
+  return (
+    <section id="services" className={styles.section} aria-labelledby="services-heading">
+      <Container fullBleedChildren className={styles.inner}>
+        <header className={styles.header}>
+          <Typography as="h2" id="services-heading" variant="sectionLg" className={styles.heading}>
+            One partner for every stage
+            <br />
+            of your digital journey.
+          </Typography>
+          <Typography as="p" variant="body" tone="secondary" className={styles.lead}>
+            From product strategy and design to engineering and infrastructure, we help businesses
+            build, improve and scale digital solutions.
+          </Typography>
+        </header>
+        <div className={styles.grid} data-full-bleed="true">
+          {services.map((service) => (
+            <article className={styles.card} key={service.title}>
+              <div className={styles.content}>
+                <Typography as="h3" variant="cardMd">
+                  {service.title}
+                </Typography>
+                <Typography as="p" variant="body" tone="secondary" className={styles.cardCopy}>
+                  {service.description}
+                </Typography>
+              </div>
+              <div
+                className={`${styles.visual} ${styles[service.tone]}`}
+                role="img"
+                aria-label={`${service.title} illustration`}
+              >
+                <div className={styles.art}>
+                  <ServiceVisual art={service.art} />
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </Container>
+    </section>
+  );
 }

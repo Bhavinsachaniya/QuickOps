@@ -1,8 +1,10 @@
 "use client";
 
-import { BehanceLogo, InstagramLogo, LinkedinLogo, WhatsappLogo, XLogo } from "@phosphor-icons/react";
 import { Button } from "@/components/atoms/Button";
 import { BrandLogo } from "@/components/atoms/BrandLogo";
+import { Icon } from "@/components/atoms/Icon";
+import { Typography } from "@/components/atoms/Typography";
+import { Container } from "@/components/layout/Container";
 import styles from "./MarketingFooter.module.css";
 
 const footerColumns = [
@@ -12,14 +14,6 @@ const footerColumns = [
   { title: "Industries", links: ["E-commerce", "Hospitality", "Jewellery", "Furniture", "Real estate"] },
   { title: "Company", links: ["About QuickOps", "Our projects", "How we work", "FAQs", "Contact us"] },
 ] as const;
-
-function SocialIcon({ name }: { name: "linkedin" | "whatsapp" | "instagram" | "x" | "behance" }) {
-  if (name === "linkedin") return <LinkedinLogo size={24} aria-hidden="true" />;
-  if (name === "whatsapp") return <WhatsappLogo size={24} aria-hidden="true" />;
-  if (name === "instagram") return <InstagramLogo size={24} aria-hidden="true" />;
-  if (name === "x") return <XLogo size={24} aria-hidden="true" />;
-  return <BehanceLogo size={24} aria-hidden="true" />;
-}
 
 const socialLinks = [
   { name: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/quickops-india/" },
@@ -41,14 +35,16 @@ function resolveCompanyHref(link: string) {
 export function MarketingFooter() {
   return (
     <footer id="contact" className={styles.footer}>
-      <div className={styles.container}>
-        <div className={styles.footerCta}>
+      <Container fullBleedChildren>
+        <div className={styles.footerCta} data-full-bleed="true">
           <div>
-            <h2>Let&apos;s build what&apos;s next.</h2>
-            <p>
+            <Typography as="h2" className={styles.ctaHeading}>
+              Let&apos;s build what&apos;s next.
+            </Typography>
+            <Typography as="p" tone="secondary" className={styles.ctaCopy}>
               Share your business goals and technology challenges with us. Let&apos;s find the right
               solution together.
-            </p>
+            </Typography>
           </div>
           <div className={styles.footerActions}>
             <Button
@@ -78,14 +74,14 @@ export function MarketingFooter() {
             <p>Technology consulting and digital engineering for ambitious businesses.</p>
           </div>
           <div>
-            <h3>Project inquiries</h3>
+            <Typography as="h3">Project inquiries</Typography>
             <a href="mailto:hello@quickops.in">hello@quickops.in</a>
             <a href="mailto:info@quickops.in">info@quickops.in</a>
             <a href="tel:+917622055040">+91 76220 55040</a>
             <span>Gandhinagar, Gujarat, India</span>
           </div>
           <div>
-            <h3>Follow QuickOps</h3>
+            <Typography as="h3">Follow QuickOps</Typography>
             <div className={styles.socialLinks}>
               {socialLinks.map((item) => (
                 <a
@@ -96,7 +92,7 @@ export function MarketingFooter() {
                   aria-label={item.label}
                   title={item.label}
                 >
-                  <SocialIcon name={item.name} />
+                  <Icon name={item.name} size={24} />
                 </a>
               ))}
             </div>
@@ -105,7 +101,7 @@ export function MarketingFooter() {
         <nav className={styles.footerColumns} aria-label="Footer navigation">
           {footerColumns.map((column) => (
             <div key={column.title}>
-              <h3>{column.title}</h3>
+              <Typography as="h3">{column.title}</Typography>
               {column.links.map((link) => (
                 <a key={link} href={resolveCompanyHref(link)}>
                   {link}
@@ -121,7 +117,7 @@ export function MarketingFooter() {
             <a href="https://quickops.in/terms-of-service/">Terms of service</a>
           </div>
         </div>
-      </div>
+      </Container>
     </footer>
   );
 }

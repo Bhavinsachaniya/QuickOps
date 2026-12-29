@@ -33,6 +33,26 @@
   --color-warning-bg: #fff1e7;
   --color-warning-fg: #b66b32;
 
+  /* Marketing tone palette */
+  --color-tone-cyan-bg: #dff4fa;
+  --color-tone-cyan-fg: #065e80;
+  --color-tone-cyan-border: #065e802e;
+  --color-tone-lavender-bg: #eae4ff;
+  --color-tone-lavender-fg: #5638b0;
+  --color-tone-lavender-border: #5638b02e;
+  --color-tone-blue-bg: #e5e7ff;
+  --color-tone-blue-fg: #0002d0;
+  --color-tone-blue-border: #0002d029;
+  --color-tone-peach-bg: #ffe8df;
+  --color-tone-peach-fg: #9e3e1c;
+  --color-tone-peach-border: #9e3e1c2e;
+  --color-tone-mint-bg: #dcf6e7;
+  --color-tone-mint-fg: #0f663b;
+  --color-tone-mint-border: #0f663b2e;
+  --color-tone-amber-bg: #fff0cf;
+  --color-tone-amber-fg: #855304;
+  --color-tone-amber-border: #8553042e;
+
   /* Typography */
   --font-sans: Inter, Arial, Helvetica, sans-serif;
   --font-display: Manrope, Inter, Arial, sans-serif;

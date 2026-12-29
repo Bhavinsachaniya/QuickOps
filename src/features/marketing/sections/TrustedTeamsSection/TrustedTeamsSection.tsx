@@ -1,3 +1,5 @@
+import { Typography } from "@/components/atoms/Typography";
+import { Container } from "@/components/layout/Container";
 import styles from "./TrustedTeamsSection.module.css";
 
 const trustedTeams = [
@@ -18,14 +20,16 @@ const trustedTeams = [
 export function TrustedTeamsSection() {
   return (
     <section className={styles.trusted} aria-label="Trusted teams">
-      <div className={styles.container}>
-        <p className={styles.trustedHeading}>Trusted by startups and enterprise teams alike</p>
+      <Container gutter="none">
+        <Typography as="p" variant="eyebrow" className={styles.trustedHeading}>
+          Trusted by startups and enterprise teams alike
+        </Typography>
         <div className={styles.logoGrid}>
           {trustedTeams.map((name) => (
             <span key={name}>{name}</span>
           ))}
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

@@ -1,12 +1,39 @@
 import type { HTMLAttributes } from "react";
 import styles from "./Badge.module.css";
 
+export type BadgeTone =
+  | "neutral"
+  | "cyan"
+  | "lavender"
+  | "blue"
+  | "peach"
+  | "mint"
+  | "amber"
+  | "success"
+  | "warning";
+
+export type BadgeVariant = "label" | "tag" | "icon";
+
 export type BadgeProps = HTMLAttributes<HTMLSpanElement> & {
-  tone?: "neutral" | "success" | "warning";
+  tone?: BadgeTone;
+  variant?: BadgeVariant;
 };
 
-export function Badge({ tone = "neutral", className = "", ...props }: BadgeProps) {
-  const toneClass = tone === "neutral" ? "" : styles[tone];
-  return <span className={`${styles.badge} ${toneClass} ${className}`.trim()} {...props} />;
+export function Badge({
+  tone = "neutral",
+  variant = "label",
+  className = "",
+  ...props
+}: BadgeProps) {
+  const classes = [
+    styles.badge,
+    variant !== "label" ? styles[variant] : "",
+    styles[tone],
+    className,
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  return <span className={classes} {...props} />;
 }
 

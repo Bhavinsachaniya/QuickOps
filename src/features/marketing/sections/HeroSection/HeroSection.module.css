@@ -1,19 +1,15 @@
 .hero {
-  background: #fff;
+  background: var(--color-surface-page, #fff);
 }
 
-.container {
+.inner {
   position: relative;
   z-index: 1;
-  width: min(var(--page-width, 1280px), 100%);
-  margin: 0 auto;
-  border-left: 1px solid #ececec;
-  border-right: 1px solid #ececec;
-  padding: 100px 24px;
+  padding-block: 100px;
   text-align: center;
 }
 
-.container::before {
+.inner::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -25,28 +21,15 @@
 }
 
 .eyebrow {
-  font-size: 14px;
-  line-height: 16px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #555;
-  margin-top: 0;
+  margin: 0 0 1em;
 }
 
-.hero h1 {
-  font-size: clamp(34px, 6.4vw, 72px);
-  line-height: 1.08;
-  letter-spacing: -0.045em;
-  font-weight: 600;
+.heading {
   margin: 18px auto 25px;
   max-width: 850px;
 }
 
 .heroCopy {
-  font-size: 18px;
-  line-height: 1.6;
-  color: #555;
   max-width: 600px;
   margin: 0 auto;
 }
@@ -65,29 +48,14 @@
 }
 
 @media (max-width: 767px) {
-  .container {
-    padding: 64px 20px;
+  .inner {
+    padding-block: 64px;
   }
 }
 
 @media (max-width: 600px) {
-
-  .eyebrow {
-    font-size: 11px;
-    line-height: 16px;
-    letter-spacing: 0.06em;
-  }
-
-  .hero h1 {
-    font-size: 28px;
-    line-height: 1.14;
-    letter-spacing: -0.03em;
+  .heading {
     margin: 14px auto 18px;
-  }
-
-  .heroCopy {
-    font-size: 15px;
-    line-height: 1.55;
   }
 
   .heroActions {

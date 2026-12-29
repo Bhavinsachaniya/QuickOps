@@ -1,5 +1,6 @@
 import { ButtonLink } from "@/components/atoms/Button";
 import { BrandLogo } from "@/components/atoms/BrandLogo";
+import { Container } from "@/components/layout/Container";
 import styles from "./MarketingNavbar.module.css";
 
 const links = [
@@ -12,7 +13,7 @@ const links = [
 export function MarketingNavbar() {
   return (
     <header className={styles.navbar}>
-      <div className={styles.container}>
+      <Container className={styles.inner}>
         <a className={styles.logo} href="#top" aria-label="QuickOps Home">
           <BrandLogo />
         </a>
@@ -30,7 +31,7 @@ export function MarketingNavbar() {
             </ButtonLink>
           </span>
         </div>
-      </div>
+      </Container>
     </header>
   );
 }

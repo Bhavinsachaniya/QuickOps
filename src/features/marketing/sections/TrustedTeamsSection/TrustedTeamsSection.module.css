@@ -1,33 +1,16 @@
 .trusted {
-  border-top: 1px solid var(--border, #e5e5e5);
-  border-bottom: 1px solid var(--border, #e5e5e5);
-}
-
-.container {
-  width: min(var(--page-width, 1280px), 100%);
-  margin: 0 auto;
-  border-left: 1px solid #ececec;
-  border-right: 1px solid #ececec;
-  padding-left: 32px;
-  padding-right: 32px;
-  background: #fff;
+  background: var(--color-surface-page, #fff);
 }
 
 .trustedHeading {
   text-align: center;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-size: 14px;
-  font-weight: 600;
   padding: 25px 32px;
-  margin: 0 -32px;
   border-bottom: 1px solid var(--border, #e5e5e5);
 }
 
 .logoGrid {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  margin-inline: -32px;
 }
 
 .logoGrid span {
@@ -72,27 +55,14 @@
 }
 
 @media (max-width: 767px) {
-  .container {
-    padding-left: 20px;
-    padding-right: 20px;
-  }
-
   .trustedHeading {
-    margin: 0 -20px;
     padding-inline: 20px;
-  }
-
-  .logoGrid {
-    margin-inline: -20px;
   }
 }
 
 @media (max-width: 600px) {
   .trustedHeading {
-    font-size: 11px;
-    line-height: 16px;
     padding: 18px 16px;
-    margin: 0 -20px;
   }
 
   .logoGrid span {

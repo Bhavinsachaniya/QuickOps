@@ -1,14 +1,9 @@
 .section {
-  background: #fff;
+  background: var(--color-surface-page, #fff);
 }
 
-.container {
-  width: min(var(--page-width, 1280px), 100%);
-  margin: 0 auto;
-  border-left: 1px solid #ececec;
-  border-right: 1px solid #ececec;
-  padding: 90px 32px;
-  background: #fff;
+.inner {
+  padding-block: 90px;
 }
 
 .faq {
@@ -17,14 +12,11 @@
   margin-inline: auto;
 }
 
-.faq h2 {
+.heading {
   max-width: none;
   margin: 0 0 32px;
   text-align: center;
-  font-size: 40px;
-  line-height: 48px;
   letter-spacing: 0;
-  font-weight: 600;
 }
 
 .faq details {
@@ -99,9 +91,8 @@
 }
 
 @media (max-width: 600px) {
-  .container {
-    padding-top: 64px;
-    padding-bottom: 64px;
+  .inner {
+    padding-block: 64px;
   }
 
   .faq {
@@ -110,9 +101,7 @@
     max-width: none;
   }
 
-  .faq h2 {
-    font-size: 28px;
-    line-height: 36px;
+  .heading {
     margin-bottom: 24px;
   }
 

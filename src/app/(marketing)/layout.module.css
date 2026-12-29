@@ -29,29 +29,14 @@
   outline-offset: 3px;
 }
 
-.site main > section:nth-of-type(n + 3) {
-  background: #fff;
-}
-
 .site main > section {
   border-top: 0;
   border-bottom: 0;
 }
 
-.site main > section:nth-of-type(n + 3) > div:first-child {
-  padding-left: 32px;
-  padding-right: 32px;
-  background: #fff;
-}
-
 @media (max-width: 767px) {
   .site {
     --page-width: calc(100% - 48px);
-  }
-
-  .site main > section:nth-of-type(n + 3) > div:first-child {
-    padding-left: 20px;
-    padding-right: 20px;
   }
 }
 

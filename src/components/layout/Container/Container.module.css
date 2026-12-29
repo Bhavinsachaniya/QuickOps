@@ -1,8 +1,51 @@
 .container {
+  --container-gutter: var(--space-8, 32px);
   width: min(var(--page-width, 1280px), 100%);
   margin: 0 auto;
   border-left: 1px solid var(--color-border-subtle, #ececec);
   border-right: 1px solid var(--color-border-subtle, #ececec);
-  padding-inline: var(--space-6, 24px);
+  padding-inline: var(--container-gutter);
+  background: var(--color-surface-page, #ffffff);
+}
+
+.gutterCompact {
+  --container-gutter: var(--space-6, 24px);
+}
+
+.gutterNone {
+  --container-gutter: 0px;
+  padding-inline: 0;
+}
+
+.surfaceTransparent {
+  background: transparent;
+}
+
+.fullBleedChildren {
+  display: grid;
+  grid-template-columns: var(--container-gutter) minmax(0, 1fr) var(--container-gutter);
+  padding-inline: 0;
+}
+
+.fullBleedChildren > * {
+  grid-column: 2;
+}
+
+.fullBleedChildren > [data-full-bleed="true"] {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 767px) {
+  .container {
+    --container-gutter: var(--space-5, 20px);
+  }
+
+  .gutterCompact {
+    --container-gutter: var(--space-5, 20px);
+  }
+
+  .gutterNone {
+    --container-gutter: 0px;
+  }
 }
 
