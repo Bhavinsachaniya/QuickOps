@@ -1,6 +1,6 @@
 "use client";
 
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+import type { ButtonHTMLAttributes, MouseEventHandler, ReactNode } from "react";
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -113,12 +113,14 @@ export function ButtonLink({
   variant = "primary",
   size = "md",
   className = "",
+  onClick,
 }: {
   href: string;
   children: ReactNode;
   variant?: "primary" | "secondary";
   size?: "md" | "xl";
   className?: string;
+  onClick?: MouseEventHandler<HTMLAnchorElement>;
 }) {
   const resolvedSize = variant === "primary" ? "xl" : size;
   const ref = useButtonHover<HTMLAnchorElement>();
@@ -126,6 +128,7 @@ export function ButtonLink({
     <Link
       ref={ref}
       href={href}
+      onClick={onClick}
       className={`${styles.button} ${styles[variant]} ${styles[resolvedSize]} ${className}`.trim()}
     >
       <ButtonContent>{children}</ButtonContent>

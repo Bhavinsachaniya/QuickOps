@@ -1,5 +1,6 @@
 .footer {
   background: repeating-linear-gradient(111.8deg, transparent 0 3px, #ececec 3px 4px), #fff;
+  scroll-margin-top: 80px;
 }
 
 .container {
@@ -33,6 +34,131 @@
   color: var(--soft, #555);
   line-height: 1.6;
   max-width: 550px;
+}
+
+.inquiryContext {
+  margin-top: 20px;
+  padding: 14px 16px;
+  max-width: 560px;
+  background: #f9f9fb;
+  border: 1px solid #e5e5e5;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.inquiryContextTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.inquiryBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.cyan {
+  background: #dff4fa;
+  color: #065e80;
+  outline: 1px solid #065e802e;
+  outline-offset: -1px;
+}
+
+.lavender {
+  background: #eae4ff;
+  color: #5638b0;
+  outline: 1px solid #5638b02e;
+  outline-offset: -1px;
+}
+
+.blue {
+  background: #e5e7ff;
+  color: #0002d0;
+  outline: 1px solid #0002d029;
+  outline-offset: -1px;
+}
+
+.inquiryControls {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.inquiryActionBtn {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: #0002d0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.inquiryActionBtn:hover {
+  color: #02029a;
+}
+
+.inquiryActionBtn:focus-visible {
+  outline: 2px solid var(--color-focus-ring, #2455e6);
+  outline-offset: 2px;
+}
+
+.inquirySummary {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #444;
+}
+
+.inquirySummary strong {
+  color: #141414;
+  font-weight: 600;
+}
+
+.modelSwitcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #e5e5e5;
+}
+
+.switcherOption {
+  padding: 6px 10px;
+  border: 1px solid #d3d3d3;
+  background: #fff;
+  color: #141414;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+
+.switcherOption:hover {
+  border-color: #0002d0;
+  color: #0002d0;
+}
+
+.switcherOption:focus-visible {
+  outline: 2px solid var(--color-focus-ring, #2455e6);
+  outline-offset: 2px;
+}
+
+.switcherOptionActive {
+  border-color: #0002d0;
+  background: #f4f4ff;
+  color: #0002d0;
 }
 
 .footerActions {
