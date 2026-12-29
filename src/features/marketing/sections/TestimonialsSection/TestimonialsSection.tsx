@@ -29,35 +29,55 @@ export function TestimonialsSection() {
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
-    let disposed = false;
-    let timer: number | undefined;
-    let unbind = () => {};
 
-    import("jquery").then(({ default: $ }) => {
-      if (disposed) return;
-      const $section = $(section);
-      let hovering = false;
-      let focused = false;
-      const pause = () => window.clearInterval(timer);
-      const sync = () => {
-        pause();
-        if (!hovering && !focused) {
-          timer = window.setInterval(() => setActive((index) => (index + 1) % testimonials.length), 5000);
-        }
-      };
-      $section.on("mouseenter.quickopsTestimonials", () => { hovering = true; sync(); });
-      $section.on("mouseleave.quickopsTestimonials", () => { hovering = false; sync(); });
-      $section.on("focusin.quickopsTestimonials", () => { focused = true; sync(); });
-      $section.on("focusout.quickopsTestimonials", (event) => {
-        focused = event.relatedTarget instanceof Node && section.contains(event.relatedTarget);
-        sync();
-      });
+    let timer: number | undefined;
+    let hovering = false;
+    let focused = false;
+
+    const pause = () => {
+      window.clearInterval(timer);
+      timer = undefined;
+    };
+
+    const sync = () => {
+      pause();
+      if (!hovering && !focused) {
+        timer = window.setInterval(
+          () => setActive((index) => (index + 1) % testimonials.length),
+          5000,
+        );
+      }
+    };
+
+    const handleMouseEnter = () => {
+      hovering = true;
       sync();
-      unbind = () => { pause(); $section.off(".quickopsTestimonials"); };
-    });
+    };
+    const handleMouseLeave = () => {
+      hovering = false;
+      sync();
+    };
+    const handleFocusIn = () => {
+      focused = true;
+      sync();
+    };
+    const handleFocusOut = (event: FocusEvent) => {
+      focused = event.relatedTarget instanceof Node && section.contains(event.relatedTarget);
+      sync();
+    };
+
+    section.addEventListener("mouseenter", handleMouseEnter);
+    section.addEventListener("mouseleave", handleMouseLeave);
+    section.addEventListener("focusin", handleFocusIn);
+    section.addEventListener("focusout", handleFocusOut);
+    sync();
+
     return () => {
-      disposed = true;
-      unbind();
+      pause();
+      section.removeEventListener("mouseenter", handleMouseEnter);
+      section.removeEventListener("mouseleave", handleMouseLeave);
+      section.removeEventListener("focusin", handleFocusIn);
+      section.removeEventListener("focusout", handleFocusOut);
     };
   }, []);
   const current = testimonials[active];

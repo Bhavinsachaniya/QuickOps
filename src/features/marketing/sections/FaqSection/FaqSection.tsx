@@ -17,41 +17,129 @@ export function FaqSection() {
   useEffect(() => {
     const faq = faqRef.current;
     if (!faq) return;
-    let disposed = false;
-    let unbind = () => {};
 
-    import("jquery").then(({ default: $ }) => {
-      if (disposed) return;
-      const $faq = $(faq);
-      const duration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 280;
+    const animations = new Map<HTMLDetailsElement, Animation>();
+    const closingItems = new WeakSet<HTMLDetailsElement>();
+    const getDuration = () =>
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? 0 : 280;
 
-      $faq.on("click.quickopsFaq", "summary", function (event) {
-        event.preventDefault();
-        const $item = $(this).parent("details");
-        const $answer = $item.children("p");
+    const cancelItemAnimation = (item: HTMLDetailsElement) => {
+      const existing = animations.get(item);
+      if (existing) {
+        existing.cancel();
+        animations.delete(item);
+      }
+      closingItems.delete(item);
+      const answer = item.querySelector<HTMLParagraphElement>(":scope > p");
+      if (answer) answer.style.overflow = "";
+    };
 
-        if ($item.prop("open")) {
-          $answer.stop(true, true).slideUp(duration, () => $item.prop("open", false));
-          return;
+    const closeItem = (item: HTMLDetailsElement) => {
+      cancelItemAnimation(item);
+      const answer = item.querySelector<HTMLParagraphElement>(":scope > p");
+      const duration = getDuration();
+
+      if (!answer || duration === 0 || typeof answer.animate !== "function") {
+        item.open = false;
+        return;
+      }
+
+      const computed = window.getComputedStyle(answer);
+      const startHeight = computed.height;
+      const startPaddingTop = computed.paddingTop;
+      const startPaddingBottom = computed.paddingBottom;
+
+      answer.style.overflow = "hidden";
+      closingItems.add(item);
+
+      const animation = answer.animate(
+        [
+          { height: startHeight, paddingTop: startPaddingTop, paddingBottom: startPaddingBottom },
+          { height: "0px", paddingTop: "0px", paddingBottom: "0px" },
+        ],
+        { duration, easing: "ease-out" },
+      );
+
+      animations.set(item, animation);
+      animation.onfinish = () => {
+        animations.delete(item);
+        closingItems.delete(item);
+        answer.style.overflow = "";
+        item.open = false;
+      };
+      animation.oncancel = () => {
+        animations.delete(item);
+        closingItems.delete(item);
+        answer.style.overflow = "";
+      };
+    };
+
+    const openItem = (item: HTMLDetailsElement) => {
+      cancelItemAnimation(item);
+      const answer = item.querySelector<HTMLParagraphElement>(":scope > p");
+      item.open = true;
+
+      const duration = getDuration();
+      if (!answer || duration === 0 || typeof answer.animate !== "function") {
+        return;
+      }
+
+      const computed = window.getComputedStyle(answer);
+      const endHeight = computed.height;
+      const endPaddingTop = computed.paddingTop;
+      const endPaddingBottom = computed.paddingBottom;
+
+      answer.style.overflow = "hidden";
+
+      const animation = answer.animate(
+        [
+          { height: "0px", paddingTop: "0px", paddingBottom: "0px" },
+          { height: endHeight, paddingTop: endPaddingTop, paddingBottom: endPaddingBottom },
+        ],
+        { duration, easing: "ease-out" },
+      );
+
+      animations.set(item, animation);
+      animation.onfinish = () => {
+        animations.delete(item);
+        answer.style.overflow = "";
+      };
+      animation.oncancel = () => {
+        animations.delete(item);
+        answer.style.overflow = "";
+      };
+    };
+
+    const handleClick = (event: MouseEvent) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const summary = target.closest("summary");
+      if (!summary || !faq.contains(summary)) return;
+      const item = summary.parentElement;
+      if (!(item instanceof HTMLDetailsElement)) return;
+
+      event.preventDefault();
+
+      if (item.open && !closingItems.has(item)) {
+        closeItem(item);
+        return;
+      }
+
+      faq.querySelectorAll<HTMLDetailsElement>("details[open]").forEach((openDetails) => {
+        if (openDetails !== item && !closingItems.has(openDetails)) {
+          closeItem(openDetails);
         }
-
-        $faq.find("details[open]").each((_, openItem) => {
-          const $openItem = $(openItem);
-          $openItem.children("p").stop(true, true).slideUp(duration, () => $openItem.prop("open", false));
-        });
-        $item.prop("open", true);
-        $answer.stop(true, true).hide().slideDown(duration);
       });
 
-      unbind = () => {
-        $faq.off(".quickopsFaq");
-        $faq.find("details p").stop(true, true);
-      };
-    });
+      openItem(item);
+    };
+
+    faq.addEventListener("click", handleClick);
 
     return () => {
-      disposed = true;
-      unbind();
+      faq.removeEventListener("click", handleClick);
+      animations.forEach((animation) => animation.cancel());
+      animations.clear();
     };
   }, []);
 
