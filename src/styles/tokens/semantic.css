@@ -1,3 +1,11 @@
+/*
+ * Responsive breakpoint scale (3-tier):
+ * - Mobile:  640px  (exclusive cutoffs: max-width: 639px)
+ * - Tablet:  768px  (exclusive cutoffs: max-width: 767px / min-width: 768px)
+ * - Desktop: 1024px (exclusive cutoffs: max-width: 1023px / min-width: 1024px)
+ *
+ * Always use exclusive cutoffs so adjacent media queries never collide.
+ */
 :root {
   --layout-max-width: 1280px;
   --layout-gutter-mobile: 24px;

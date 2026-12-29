@@ -49,7 +49,7 @@
   border-bottom: 0;
 }
 
-@media (max-width: 850px) {
+@media (max-width: 1023px) {
   .logoGrid {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -87,7 +87,7 @@
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 639px) {
   .trustedHeading {
     font-size: 11px;
     line-height: 16px;
