@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import styles from "./TestimonialsSection.module.css";
 
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
@@ -10,8 +10,8 @@ function subscribeReducedMotion(onStoreChange: () => void) {
     return () => {};
   }
   const mediaQuery = window.matchMedia(REDUCED_MOTION_QUERY);
-  mediaQuery.addEventListener("change", onStoreChange);
-  return () => mediaQuery.removeEventListener("change", onStoreChange);
+  mediaQuery.addEventListener?.("change", onStoreChange);
+  return () => mediaQuery.removeEventListener?.("change", onStoreChange);
 }
 
 function getReducedMotionSnapshot() {
@@ -23,6 +23,37 @@ function getReducedMotionSnapshot() {
 
 function getReducedMotionServerSnapshot() {
   return false;
+}
+
+function subscribePageVisible(onStoreChange: () => void) {
+  if (typeof document === "undefined") {
+    return () => {};
+  }
+  document.addEventListener("visibilitychange", onStoreChange);
+  return () => document.removeEventListener("visibilitychange", onStoreChange);
+}
+
+function getPageVisibleSnapshot() {
+  if (typeof document === "undefined") {
+    return true;
+  }
+  return !document.hidden;
+}
+
+function getPageVisibleServerSnapshot() {
+  return true;
+}
+
+function subscribeNoop() {
+  return () => {};
+}
+
+function getHasIntersectionObserverSnapshot() {
+  return typeof IntersectionObserver !== "undefined";
+}
+
+function getHasIntersectionObserverServerSnapshot() {
+  return true;
 }
 
 type Testimonial = { name: string; quote: string; author: string; role: string };
@@ -46,27 +77,51 @@ function PartnerMark({ name }: { name: string }) {
 }
 
 export function TestimonialsSection() {
+  const sectionRef = useRef<HTMLElement>(null);
   const [active, setActive] = useState(3);
   const [pauseOverride, setPauseOverride] = useState<boolean | null>(null);
   const [isHovered, setIsHovered] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
+  const [observedInView, setObservedInView] = useState(false);
   const prefersReducedMotion = useSyncExternalStore(
     subscribeReducedMotion,
     getReducedMotionSnapshot,
     getReducedMotionServerSnapshot,
   );
-
-  const isPaused = pauseOverride ?? prefersReducedMotion;
-  const isAutoRotating = !isPaused && !isHovered && !isFocused;
+  const isPageVisible = useSyncExternalStore(
+    subscribePageVisible,
+    getPageVisibleSnapshot,
+    getPageVisibleServerSnapshot,
+  );
+  const hasIntersectionObserver = useSyncExternalStore(
+    subscribeNoop,
+    getHasIntersectionObserverSnapshot,
+    getHasIntersectionObserverServerSnapshot,
+  );
 
   useEffect(() => {
-    if (!isAutoRotating) return;
+    const section = sectionRef.current;
+    if (!section || !hasIntersectionObserver) return;
+    const observer = new IntersectionObserver((entries) => {
+      const nextInView = Boolean(entries[entries.length - 1]?.isIntersecting);
+      setObservedInView(nextInView);
+    });
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, [hasIntersectionObserver]);
+
+  const isInView = !hasIntersectionObserver || observedInView;
+  const isPaused = pauseOverride ?? prefersReducedMotion;
+  const isAutoRotating = !isPaused && !isHovered && !isFocused;
+  const shouldRunTimer = isAutoRotating && isInView && isPageVisible;
+
+  useEffect(() => {
+    if (!shouldRunTimer) return;
     const timer = window.setInterval(() => {
       setActive((index) => (index + 1) % testimonials.length);
     }, 5000);
     return () => window.clearInterval(timer);
-  }, [isAutoRotating]);
-
+  }, [shouldRunTimer]);
   const current = testimonials[active];
   const choices = (start: number, end: number) => (
     <div className={styles.choices}>
@@ -86,6 +141,7 @@ export function TestimonialsSection() {
 
   return (
     <section
+      ref={sectionRef}
       id="testimonials"
       className={styles.section}
       aria-label="Client testimonials"
