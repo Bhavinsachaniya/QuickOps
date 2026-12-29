@@ -1,0 +1,41 @@
+.skipLink {
+  position: fixed;
+  top: calc((var(--header-height, 65px) - 44px) / 2);
+  left: var(--space-4, 16px);
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  max-width: calc(100vw - 32px);
+  padding: 10px 16px;
+  background: var(--color-action-primary, #02029a);
+  color: var(--color-surface-page, #ffffff);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  border-radius: var(--radius-sm, 4px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  transform: translateY(calc(-100% - var(--header-height, 65px)));
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform var(--duration-fast, 160ms) var(--ease-standard, ease),
+    opacity var(--duration-fast, 160ms) var(--ease-standard, ease);
+}
+
+a.skipLink:focus,
+a.skipLink:focus-visible {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+  outline: 3px solid var(--color-focus-ring, #2455e6);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skipLink {
+    transition: none;
+  }
+}

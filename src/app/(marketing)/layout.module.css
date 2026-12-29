@@ -22,6 +22,21 @@
   margin-top: 0;
 }
 
+.site main:focus {
+  outline: none;
+}
+
+.site main:focus-visible {
+  outline: 2px solid var(--color-focus-ring, #2455e6);
+  outline-offset: -2px;
+}
+
+.site main,
+.site main > section[id],
+.site footer[id] {
+  scroll-margin-top: var(--scroll-offset);
+}
+
 .site main > section:nth-of-type(n + 3) {
   background: #fff;
 }
