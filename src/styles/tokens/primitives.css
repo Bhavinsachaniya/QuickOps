@@ -8,7 +8,7 @@
   --color-neutral-250: #e2e2e2;
   --color-neutral-300: #dedede;
   --color-neutral-400: #d3d3d3;
-  --color-neutral-500: #777777;
+  --color-neutral-500: #707070;
   --color-neutral-600: #666666;
   --color-neutral-700: #555555;
   --color-neutral-900: #212121;
@@ -23,15 +23,17 @@
 
   /* Dashboard & auth palette */
   --color-slate-900: #202b3d;
-  --color-slate-500: #788397;
+  --color-slate-550: #6b7688;
+  --color-slate-500: #596579;
+  --color-slate-450: #768296;
   --color-slate-100: #e8edf4;
   --color-slate-50: #f7f9fc;
   --color-purple-600: #6955d9;
   --color-purple-100: #f0edff;
   --color-success-bg: #e8f8ee;
-  --color-success-fg: #268454;
+  --color-success-fg: #1f6f46;
   --color-warning-bg: #fff1e7;
-  --color-warning-fg: #b66b32;
+  --color-warning-fg: #96521f;
 
   /* Typography */
   --font-sans: Inter, Arial, Helvetica, sans-serif;

@@ -11,6 +11,8 @@
   --color-border-subtle: var(--color-neutral-150);
   --color-border-default: var(--color-neutral-200);
   --color-border-strong: var(--color-neutral-300);
+  --color-border-control: var(--color-slate-450);
+  --color-icon-muted: var(--color-slate-550);
 
   --color-action-primary: var(--color-brand-deep);
   --color-action-accent: var(--color-brand-primary);

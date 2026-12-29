@@ -1,6 +1,6 @@
 .input {
   width: 100%;
-  border: 1px solid var(--line, #e8edf4);
+  border: 1px solid var(--color-border-control, #768296);
   background: var(--color-white, #fff);
   border-radius: 10px;
   padding: 12px 14px;
