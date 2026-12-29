@@ -1,7 +1,5 @@
-"use client";
-
 import Link from "next/link";
-import { BehanceLogo, InstagramLogo, LinkedinLogo, WhatsappLogo, XLogo } from "@phosphor-icons/react";
+import { BehanceLogo, InstagramLogo, LinkedinLogo, WhatsappLogo, XLogo } from "@phosphor-icons/react/dist/ssr";
 import { ButtonLink } from "@/components/atoms/Button";
 import { BrandLogo } from "@/components/atoms/BrandLogo";
 import styles from "./MarketingFooter.module.css";
@@ -55,7 +53,9 @@ export function MarketingFooter() {
             <ButtonLink href="/contact" size="xl">
               Get in touch
             </ButtonLink>
-            <Link href="/contact#booking">Schedule a meeting</Link>
+            <Link className={styles.secondaryAction} href="/contact#booking">
+              Schedule a meeting
+            </Link>
           </div>
         </div>
         <div className={styles.footerInfo}>
