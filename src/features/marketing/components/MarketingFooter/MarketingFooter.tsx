@@ -50,7 +50,7 @@ export function MarketingFooter() {
           </div>
           <div className={styles.footerActions}>
             <ButtonLink href="mailto:hello@quickops.in" size="xl">
-              Get in touch
+              Email us
             </ButtonLink>
             <a
               className={styles.secondaryAction}
