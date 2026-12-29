@@ -1,3 +1,4 @@
-export { Input } from "./Input";
-export type { InputProps } from "./Input";
+export { Input, Select, Textarea } from "./Input";
+export type { InputProps, SelectProps, TextareaProps } from "./Input";
+
 
