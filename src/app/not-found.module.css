@@ -1,0 +1,61 @@
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8) var(--space-6);
+  background: var(--color-surface-page);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+}
+
+.card {
+  width: min(560px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-4);
+  padding: var(--space-12) var(--space-8);
+  border: 1px solid var(--color-border-default);
+  background: var(--color-white);
+}
+
+.logo {
+  display: inline-flex;
+  margin-bottom: var(--space-2);
+}
+
+.code {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-action-primary);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.2;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.description {
+  margin: 0 0 var(--space-4);
+  max-width: 44ch;
+  font-size: 16px;
+  line-height: 25px;
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 600px) {
+  .card {
+    padding: var(--space-8) var(--space-6);
+  }
+}

@@ -1,7 +1,4 @@
-"use client";
-
 import type { ButtonHTMLAttributes, ReactNode } from "react";
-import { useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import styles from "./Button.module.css";
@@ -19,10 +16,8 @@ export function Button({
   ...props
 }: Props) {
   const resolvedSize = variant === "primary" ? "xl" : size;
-  const ref = useButtonHover<HTMLButtonElement>();
   return (
     <button
-      ref={ref}
       className={`${styles.button} ${styles[variant]} ${styles[resolvedSize]} ${className}`.trim()}
       {...props}
     >
@@ -30,32 +25,6 @@ export function Button({
       <ButtonOutline />
     </button>
   );
-}
-
-function useButtonHover<T extends HTMLElement>() {
-  const ref = useRef<T>(null);
-  useEffect(() => {
-    const element = ref.current;
-    if (!element) return;
-    let disposed = false;
-    let unbind = () => {};
-    import("jquery").then(({ default: $ }) => {
-      if (disposed) return;
-      const button = $(element);
-      button.on("mouseenter.quickopsButton focusin.quickopsButton", () =>
-        button.addClass(styles.hovered),
-      );
-      button.on("mouseleave.quickopsButton focusout.quickopsButton", () =>
-        button.removeClass(styles.hovered),
-      );
-      unbind = () => button.off(".quickopsButton");
-    });
-    return () => {
-      disposed = true;
-      unbind();
-    };
-  }, []);
-  return ref;
 }
 
 function ButtonOutline() {
@@ -121,10 +90,8 @@ export function ButtonLink({
   className?: string;
 }) {
   const resolvedSize = variant === "primary" ? "xl" : size;
-  const ref = useButtonHover<HTMLAnchorElement>();
   return (
     <Link
-      ref={ref}
       href={href}
       className={`${styles.button} ${styles[variant]} ${styles[resolvedSize]} ${className}`.trim()}
     >

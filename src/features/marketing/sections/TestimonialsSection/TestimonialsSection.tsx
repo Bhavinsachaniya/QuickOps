@@ -29,71 +29,82 @@ export function TestimonialsSection() {
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
-    let disposed = false;
     let timer: number | undefined;
-    let unbind = () => {};
 
-    import("jquery").then(({ default: $ }) => {
-      if (disposed) return;
-      const $section = $(section);
-      const hasIntersectionObserver = typeof IntersectionObserver !== "undefined";
-      const motionQuery =
-        typeof window.matchMedia === "function"
-          ? window.matchMedia("(prefers-reduced-motion: reduce)")
-          : null;
-      let hovering = false;
-      let focused = false;
-      let inView = !hasIntersectionObserver;
-      let pageVisible = !document.hidden;
-      let reducedMotion = motionQuery?.matches ?? false;
-      const pause = () => {
-        window.clearInterval(timer);
-        timer = undefined;
-      };
-      const sync = () => {
-        pause();
-        if (inView && pageVisible && !reducedMotion && !hovering && !focused) {
-          timer = window.setInterval(() => setActive((index) => (index + 1) % testimonials.length), 5000);
-        }
-      };
-      const observer = hasIntersectionObserver
-        ? new IntersectionObserver((entries) => {
-            const nextInView = Boolean(entries[entries.length - 1]?.isIntersecting);
-            if (nextInView === inView) return;
-            inView = nextInView;
-            sync();
-          })
+    const hasIntersectionObserver = typeof IntersectionObserver !== "undefined";
+    const motionQuery =
+      typeof window.matchMedia === "function"
+        ? window.matchMedia("(prefers-reduced-motion: reduce)")
         : null;
-      observer?.observe(section);
-      const handleVisibilityChange = () => {
-        pageVisible = !document.hidden;
-        sync();
-      };
-      const handleMotionChange = (event: MediaQueryListEvent) => {
-        reducedMotion = event.matches;
-        sync();
-      };
-      document.addEventListener("visibilitychange", handleVisibilityChange);
-      motionQuery?.addEventListener?.("change", handleMotionChange);
-      $section.on("mouseenter.quickopsTestimonials", () => { hovering = true; sync(); });
-      $section.on("mouseleave.quickopsTestimonials", () => { hovering = false; sync(); });
-      $section.on("focusin.quickopsTestimonials", () => { focused = true; sync(); });
-      $section.on("focusout.quickopsTestimonials", (event) => {
-        focused = event.relatedTarget instanceof Node && section.contains(event.relatedTarget);
-        sync();
-      });
+    let hovering = false;
+    let focused = false;
+    let inView = !hasIntersectionObserver;
+    let pageVisible = !document.hidden;
+    let reducedMotion = motionQuery?.matches ?? false;
+
+    const pause = () => {
+      window.clearInterval(timer);
+      timer = undefined;
+    };
+    const sync = () => {
+      pause();
+      if (inView && pageVisible && !reducedMotion && !hovering && !focused) {
+        timer = window.setInterval(() => setActive((index) => (index + 1) % testimonials.length), 5000);
+      }
+    };
+
+    const observer = hasIntersectionObserver
+      ? new IntersectionObserver((entries) => {
+          const nextInView = Boolean(entries[entries.length - 1]?.isIntersecting);
+          if (nextInView === inView) return;
+          inView = nextInView;
+          sync();
+        })
+      : null;
+    observer?.observe(section);
+
+    const handleVisibilityChange = () => {
+      pageVisible = !document.hidden;
       sync();
-      unbind = () => {
-        pause();
-        observer?.disconnect();
-        document.removeEventListener("visibilitychange", handleVisibilityChange);
-        motionQuery?.removeEventListener?.("change", handleMotionChange);
-        $section.off(".quickopsTestimonials");
-      };
-    });
+    };
+    const handleMotionChange = (event: MediaQueryListEvent) => {
+      reducedMotion = event.matches;
+      sync();
+    };
+    const handleMouseEnter = () => {
+      hovering = true;
+      sync();
+    };
+    const handleMouseLeave = () => {
+      hovering = false;
+      sync();
+    };
+    const handleFocusIn = () => {
+      focused = true;
+      sync();
+    };
+    const handleFocusOut = (event: FocusEvent) => {
+      focused = event.relatedTarget instanceof Node && section.contains(event.relatedTarget);
+      sync();
+    };
+
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    motionQuery?.addEventListener?.("change", handleMotionChange);
+    section.addEventListener("mouseenter", handleMouseEnter);
+    section.addEventListener("mouseleave", handleMouseLeave);
+    section.addEventListener("focusin", handleFocusIn);
+    section.addEventListener("focusout", handleFocusOut);
+    sync();
+
     return () => {
-      disposed = true;
-      unbind();
+      pause();
+      observer?.disconnect();
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      motionQuery?.removeEventListener?.("change", handleMotionChange);
+      section.removeEventListener("mouseenter", handleMouseEnter);
+      section.removeEventListener("mouseleave", handleMouseLeave);
+      section.removeEventListener("focusin", handleFocusIn);
+      section.removeEventListener("focusout", handleFocusOut);
     };
   }, []);
   const current = testimonials[active];
