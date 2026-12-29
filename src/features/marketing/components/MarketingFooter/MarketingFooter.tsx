@@ -28,12 +28,12 @@ const socialLinks = [
 ] as const;
 
 function resolveCompanyHref(link: string) {
-  if (link === "FAQs") return "#faq";
-  if (link === "How we work") return "#process";
-  if (link === "Contact us") return "#contact";
-  if (link === "About QuickOps") return "#about";
-  if (link === "Our projects") return "#work";
-  return "#services";
+  if (link === "FAQs") return "/#faq";
+  if (link === "How we work") return "/#process";
+  if (link === "Contact us") return "/#contact";
+  if (link === "About QuickOps") return "/#about";
+  if (link === "Our projects") return "/work";
+  return "/#services";
 }
 
 export function MarketingFooter() {

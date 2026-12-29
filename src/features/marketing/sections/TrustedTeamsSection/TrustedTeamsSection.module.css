@@ -16,57 +16,79 @@
 .trustedHeading {
   text-align: center;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-size: 14px;
+  letter-spacing: 0.14em;
+  font-size: 12px;
   font-weight: 600;
-  padding: 25px 32px;
+  color: #212121;
+  padding: 24px 32px;
   margin: 0 -32px;
   border-bottom: 1px solid var(--border, #e5e5e5);
 }
 
 .logoGrid {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   margin-inline: -32px;
 }
 
-.logoGrid span {
-  height: 100px;
-  display: grid;
-  place-items: center;
-  font-size: 17px;
-  font-weight: 600;
-  color: #6c6c6c;
+.logoCell {
+  height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  color: #555555;
+  background: #ffffff;
   border-right: 1px solid var(--border, #e5e5e5);
   border-bottom: 1px solid var(--border, #e5e5e5);
+  transition:
+    background-color var(--duration-fast, 160ms) var(--ease-standard, ease),
+    color var(--duration-fast, 160ms) var(--ease-standard, ease);
 }
 
-.logoGrid span:nth-child(6n) {
+.logoLink {
+  text-decoration: none;
+}
+
+.logoLink:hover,
+.logoLink:focus-visible {
+  background: #f7f7f7;
+  color: #0002d0;
+}
+
+.logoSvg {
+  height: 24px;
+  width: auto;
+  max-width: 100%;
+  display: block;
+}
+
+.logoCell:nth-child(6n) {
   border-right: 0;
 }
 
-.logoGrid span:nth-last-child(-n + 6) {
+.logoCell:nth-last-child(-n + 6) {
   border-bottom: 0;
 }
 
-@media (max-width: 850px) {
+@media (max-width: 960px) {
   .logoGrid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .logoGrid span:nth-child(6n) {
+  .logoCell:nth-child(6n) {
     border-right: 1px solid var(--border, #e5e5e5);
   }
 
-  .logoGrid span:nth-child(3n) {
+  .logoCell:nth-child(3n) {
     border-right: 0;
   }
 
-  .logoGrid span:nth-last-child(-n + 6) {
+  .logoCell:nth-last-child(-n + 6) {
     border-bottom: 1px solid var(--border, #e5e5e5);
   }
 
-  .logoGrid span:nth-last-child(-n + 3) {
+  .logoCell:nth-last-child(-n + 3) {
     border-bottom: 0;
   }
 }
@@ -95,10 +117,32 @@
     margin: 0 -20px;
   }
 
-  .logoGrid span {
-    font-size: 12px;
-    height: 72px;
-    padding: 0 6px;
+  .logoGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .logoCell {
+    height: 76px;
+    padding: 0 12px;
+  }
+
+  .logoCell:nth-child(3n) {
+    border-right: 1px solid var(--border, #e5e5e5);
+  }
+
+  .logoCell:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .logoCell:nth-last-child(-n + 3) {
+    border-bottom: 1px solid var(--border, #e5e5e5);
+  }
+
+  .logoCell:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+
+  .logoSvg {
+    height: 20px;
   }
 }
-
