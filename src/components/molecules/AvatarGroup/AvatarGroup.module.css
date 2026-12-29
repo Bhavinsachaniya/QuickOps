@@ -1,6 +1,6 @@
 .avatarGroup {
   display: flex;
-  padding-left: 7px;
+  padding-left: var(--space-px-7);
 }
 
 .avatar {
@@ -8,22 +8,21 @@
   place-items: center;
   width: 32px;
   height: 32px;
-  margin-left: -7px;
-  border: 2px solid var(--color-white, #fff);
-  border-radius: 50%;
-  background: #e9e5ff;
-  color: #6554ba;
-  font-size: 14px;
+  margin-left: calc(-1 * var(--space-px-7));
+  border: 2px solid var(--color-surface-page);
+  border-radius: var(--radius-circle);
+  background: var(--color-avatar-1-bg);
+  color: var(--color-avatar-1-fg);
+  font-size: var(--font-size-sm);
   font-weight: 800;
 }
 
 .avatar:nth-child(2) {
-  background: #ffe7da;
-  color: #b46d54;
+  background: var(--color-avatar-2-bg);
+  color: var(--color-avatar-2-fg);
 }
 
 .avatar:nth-child(3) {
-  background: #d9f3ec;
-  color: #38846f;
+  background: var(--color-avatar-3-bg);
+  color: var(--color-avatar-3-fg);
 }
-

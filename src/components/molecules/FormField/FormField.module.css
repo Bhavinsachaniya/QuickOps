@@ -1,14 +1,13 @@
 .formField {
   display: grid;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .formField label {
-  font-size: 14px;
+  font-size: var(--font-size-sm);
   font-weight: 700;
 }
 
 .formField small {
-  color: var(--muted, #788397);
+  color: var(--muted);
 }
-

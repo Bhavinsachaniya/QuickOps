@@ -33,6 +33,6 @@ h6 {
 }
 
 small {
-  font-size: 14px;
+  font-size: var(--font-size-sm);
 }
 

@@ -1,10 +1,6 @@
 .site {
-  --text: #141414;
-  --soft: #555;
-  --border: #e5e5e5;
-  --page-width: 1280px;
-  background: #fff;
-  color: var(--text);
+  background: var(--color-surface-page);
+  color: var(--color-text-primary);
   font-family: var(--font-sans);
   min-height: 100vh;
 }
@@ -25,12 +21,12 @@
 .site a:focus-visible,
 .site button:focus-visible,
 .site summary:focus-visible {
-  outline: 2px solid var(--color-focus-ring, #2455e6);
+  outline: 2px solid var(--color-focus-ring);
   outline-offset: 3px;
 }
 
 .site main > section:nth-of-type(n + 3) {
-  background: #fff;
+  background: var(--color-surface-page);
 }
 
 .site main > section {
@@ -39,19 +35,18 @@
 }
 
 .site main > section:nth-of-type(n + 3) > div:first-child {
-  padding-left: 32px;
-  padding-right: 32px;
-  background: #fff;
+  padding-left: var(--space-8);
+  padding-right: var(--space-8);
+  background: var(--color-surface-page);
 }
 
 @media (max-width: 767px) {
   .site {
-    --page-width: calc(100% - 48px);
+    --page-width: calc(100% - var(--layout-gutter-mobile) * 2);
   }
 
   .site main > section:nth-of-type(n + 3) > div:first-child {
-    padding-left: 20px;
-    padding-right: 20px;
+    padding-left: var(--space-5);
+    padding-right: var(--space-5);
   }
 }
-

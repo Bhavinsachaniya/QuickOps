@@ -3,21 +3,20 @@
 }
 
 .muted {
-  color: var(--muted, #788397);
+  color: var(--muted);
 }
 
 h1.type {
-  font-size: clamp(2rem, 3vw, 2.75rem);
+  font-size: var(--font-size-fluid-h1);
   letter-spacing: -0.045em;
-  line-height: 1.2;
+  line-height: var(--line-height-snug);
 }
 
 h2.type {
-  font-size: 1.45rem;
+  font-size: var(--font-size-h2-rem);
   letter-spacing: -0.025em;
 }
 
 h3.type {
-  font-size: 1rem;
+  font-size: var(--font-size-base-rem);
 }
-

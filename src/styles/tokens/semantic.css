@@ -1,20 +1,86 @@
 :root {
+  /* Layout */
   --layout-max-width: 1280px;
   --layout-gutter-mobile: 24px;
   --page-width: var(--layout-max-width);
 
+  /* Surfaces */
   --color-surface-page: var(--color-white);
   --color-surface-muted: var(--color-neutral-50);
+  --color-surface-subtle: var(--color-neutral-100);
+  --color-surface-grid-line: var(--color-neutral-130);
+  --color-surface-pill: var(--color-neutral-140);
+  --color-surface-raised: var(--color-neutral-145);
+  --color-surface-fade: var(--color-white-55);
+  --color-surface-brand-tint: var(--color-brand-tint);
+  --color-surface-control-secondary: var(--color-neutral-250);
+  --color-surface-control-secondary-hover: var(--color-neutral-400);
+
+  /* Text */
   --color-text-primary: var(--color-neutral-950);
+  --color-text-strong: var(--color-neutral-900);
   --color-text-secondary: var(--color-neutral-700);
   --color-text-muted: var(--color-neutral-600);
+  --color-text-logo: var(--color-neutral-550);
+  --color-text-subtle: var(--color-neutral-500);
+  --color-text-on-primary: var(--color-neutral-120);
+  --color-text-placeholder: var(--color-slate-400);
+
+  /* Borders */
   --color-border-subtle: var(--color-neutral-150);
   --color-border-default: var(--color-neutral-200);
+  --color-border-muted: var(--color-neutral-250);
   --color-border-strong: var(--color-neutral-300);
+  --color-border-brand: var(--color-brand-border);
+  --color-border-alpha: var(--color-ink-alpha-08);
 
+  /* Actions & focus */
   --color-action-primary: var(--color-brand-deep);
   --color-action-accent: var(--color-brand-primary);
   --color-focus-ring: var(--color-brand-focus);
+  --color-focus-ring-primary: var(--color-brand-deep);
+
+  /* Mask & scrim */
+  --color-mask-solid: var(--color-black);
+
+  /* Badge accents */
+  --color-badge-blue-bg: var(--color-brand-tint-strong);
+  --color-badge-blue-fg: var(--color-brand-primary);
+  --color-badge-blue-border: var(--color-brand-border-alpha);
+
+  --color-badge-violet-bg: var(--color-violet-bg);
+  --color-badge-violet-fg: var(--color-violet-fg);
+  --color-badge-violet-border: var(--color-violet-border);
+
+  --color-badge-cyan-bg: var(--color-cyan-bg);
+  --color-badge-cyan-fg: var(--color-cyan-fg);
+  --color-badge-cyan-border: var(--color-cyan-border);
+
+  --color-badge-peach-bg: var(--color-peach-bg);
+  --color-badge-peach-fg: var(--color-peach-fg);
+  --color-badge-peach-border: var(--color-peach-border);
+
+  --color-badge-mint-bg: var(--color-mint-bg);
+  --color-badge-mint-fg: var(--color-mint-fg);
+  --color-badge-mint-border: var(--color-mint-border);
+
+  --color-badge-amber-bg: var(--color-amber-bg);
+  --color-badge-amber-fg: var(--color-amber-fg);
+  --color-badge-amber-border: var(--color-amber-border);
+
+  /* Avatar accents */
+  --color-avatar-1-bg: var(--color-avatar-violet-bg);
+  --color-avatar-1-fg: var(--color-avatar-violet-fg);
+  --color-avatar-2-bg: var(--color-avatar-peach-bg);
+  --color-avatar-2-fg: var(--color-avatar-peach-fg);
+  --color-avatar-3-bg: var(--color-avatar-mint-bg);
+  --color-avatar-3-fg: var(--color-avatar-mint-fg);
+
+  /* Semantic shadows */
+  --shadow-cta-primary: var(--shadow-button-primary);
+  --shadow-focus-accent: var(--shadow-input-focus);
+  --shadow-surface-sm: var(--shadow-card-subtle);
+  --shadow-surface-md: var(--shadow-card-elevated);
 
   /* Dashboard semantic aliases */
   --ink: var(--color-slate-900);
@@ -23,5 +89,8 @@
   --bg: var(--color-slate-50);
   --purple: var(--color-purple-600);
   --purple-light: var(--color-purple-100);
+  --color-status-success-bg: var(--color-success-bg);
+  --color-status-success-fg: var(--color-success-fg);
+  --color-status-warning-bg: var(--color-warning-bg);
+  --color-status-warning-fg: var(--color-warning-fg);
 }
-
