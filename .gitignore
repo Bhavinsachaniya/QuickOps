@@ -20,6 +20,9 @@
 # production
 /build
 
+# generated responsive project images
+/public/projects/optimized/
+
 # misc
 .DS_Store
 *.pem
