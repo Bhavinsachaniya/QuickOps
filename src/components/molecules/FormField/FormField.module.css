@@ -12,3 +12,7 @@
   color: var(--muted, #788397);
 }
 
+.formField .error {
+  color: var(--color-error-fg, #b42318);
+}
+

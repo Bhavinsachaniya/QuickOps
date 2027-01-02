@@ -31,13 +31,6 @@
   outline-offset: -2px;
 }
 
-.site a:focus-visible,
-.site button:focus-visible,
-.site summary:focus-visible {
-  outline: 2px solid var(--color-focus-ring, #2455e6);
-  outline-offset: 3px;
-}
-
 .site main,
 .site main > section[id],
 .site footer[id] {

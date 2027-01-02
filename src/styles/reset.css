@@ -24,6 +24,19 @@ input {
   font: inherit;
 }
 
+:where(
+  a,
+  button,
+  summary,
+  input,
+  textarea,
+  select,
+  [tabindex]:not([tabindex="-1"])
+):focus-visible {
+  outline: 2px solid var(--color-focus-ring, #2455e6);
+  outline-offset: 3px;
+}
+
 h1,
 h2,
 h3,
