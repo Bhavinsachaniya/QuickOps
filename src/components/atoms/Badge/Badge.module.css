@@ -12,13 +12,13 @@
 
 .success {
   background: var(--color-success-bg, #e8f8ee);
-  color: var(--color-success-fg, #268454);
+  color: var(--color-success-fg, #1f6f46);
   letter-spacing: 0;
 }
 
 .warning {
   background: var(--color-warning-bg, #fff1e7);
-  color: var(--color-warning-fg, #b66b32);
+  color: var(--color-warning-fg, #96521f);
   letter-spacing: 0;
 }
 
